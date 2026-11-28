@@ -1,0 +1,42 @@
+++ sort
+++ uniq -c
+++ grep -o -w -E 'fma|avx2' /proc/cpuinfo
+      4 avx2
+      4 fma
+++ BQ=.build/bare/build-qjs/bin/bare
+++ .build/bare/build-qjs/bin/bare --version
+v1.38.0
+++ .build/bare/build-qjs/bin/bare -p 'JSON.stringify(Bare.versions)'
+{"bare":"1.38.0","uv":"1.53.0","quickjs":"2026-06-04"}
+++ for sim in stdlib control
+++ for r in 1 2
+++ .build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+++ for r in 1 2
+++ .build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+++ for sim in stdlib control
+++ for r in 1 2
+++ .build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+++ for r in 1 2
+++ .build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+++ for sim in stdlib control
+++ for r in 1 2
+++ GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA
+++ .build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+++ for r in 1 2
+++ GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA
+++ .build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+++ for sim in stdlib control
+++ for r in 1 2
+++ GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA
+++ .build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162
+++ for r in 1 2
+++ GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA
+++ .build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162

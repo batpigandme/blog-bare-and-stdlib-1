@@ -1,0 +1,192 @@
+++ set -x
+++ BARE_QJS=.build/bare/build-qjs/bin/bare
+++ scripts/check-glibc-fma-native.sh
+# 2026-11-28T14:44:59Z Linux 6.18.44-fc-v880 x86_64; Intel(R) Xeon(R) Processor @ 2.10GHz
+# ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39; libm 5dcc4d25466e29ca…
+# /proc/cpuinfo flags among fma fma4 avx avx2: fma avx avx2 
+# node v24.19.0; BARE_QJS .build/bare/build-qjs/bin/bare (95ce997a4077151f…), {"bare":"1.38.0","uv":"1.53.0","quickjs":"2026-06-04"}
+
+## The resolvers and their variants
+exp@@GLIBC_2.29 at 0x000000000003a700 is a wrapper; its first call: call   10400 <*ABS*+0x280d0@plt>
+sin@@GLIBC_2.2.5: IFUNC at 0x0000000000030ae0, 79 bytes; lea targets in order:
+  0x7b2d0  FMA variant by position; in its first 1500 bytes 43 fused multiply-add and 183 VEX instructions: fused
+  0x81200  FMA4 variant by position; in its first 1500 bytes 43 fused multiply-add and 171 VEX instructions: fused
+  0x848c0  AVX variant by position; in its first 1500 bytes 0 fused multiply-add and 220 VEX instructions: avx-unfused
+  0x2f8e0  SSE2 variant by position; in its first 1500 bytes 0 fused multiply-add and 0 VEX instructions: sse2
+cos@@GLIBC_2.2.5: IFUNC at 0x0000000000030b30, 79 bytes; lea targets in order:
+  0x7bad0  FMA variant by position; in its first 1500 bytes 41 fused multiply-add and 181 VEX instructions: fused
+  0x81a50  FMA4 variant by position; in its first 1500 bytes 41 fused multiply-add and 174 VEX instructions: fused
+  0x851d0  AVX variant by position; in its first 1500 bytes 0 fused multiply-add and 215 VEX instructions: avx-unfused
+  0x301f0  SSE2 variant by position; in its first 1500 bytes 0 fused multiply-add and 0 VEX instructions: sse2
+__exp_finite@GLIBC_2.15: IFUNC at 0x00000000000280d0, 79 bytes; lea targets in order:
+  0x79b60  FMA variant by position; in its first 1500 bytes 47 fused multiply-add and 149 VEX instructions: fused
+  0x7ea30  FMA4 variant by position; in its first 1500 bytes 44 fused multiply-add and 139 VEX instructions: fused
+  0x832c0  AVX variant by position; in its first 1500 bytes 0 fused multiply-add and 171 VEX instructions: avx-unfused
+  0x27ea0  SSE2 variant by position; in its first 1500 bytes 0 fused multiply-add and 0 VEX instructions: sse2
+
+## default: GLIBC_TUNABLES=(unset)
+resolved sin -> 0x7b2d0, FMA (fused)
+resolved cos -> 0x7bad0, FMA (fused)
+resolved exp -> 0x79b60, FMA (fused)
+# GLIBC_TUNABLES=(unset); glibc treats as active: FMA=1 AVX=1 AVX2=1
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+QuickJS dump: # bare 1.38.0 quickjs 2026-06-04; sha256 9dcc6a909efcc9ef…
+Bare 1.36.0 V8 dump: # bare 1.36.0 v8 14.8.178.31; sha256 1025e11ac7f16efa…
+
+## nofma: GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA
+resolved sin -> 0x848c0, AVX (avx-unfused)
+resolved cos -> 0x851d0, AVX (avx-unfused)
+resolved exp -> 0x832c0, AVX (avx-unfused)
+# GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA; glibc treats as active: FMA=0 AVX=1 AVX2=0
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+QuickJS dump: # bare 1.38.0 quickjs 2026-06-04; sha256 593a2ad834df7780…
+
+## sse2: GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA,-AVX
+resolved sin -> 0x2f8e0, SSE2 (sse2)
+resolved cos -> 0x301f0, SSE2 (sse2)
+resolved exp -> 0x27ea0, SSE2 (sse2)
+# GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA,-AVX; glibc treats as active: FMA=0 AVX=0 AVX2=0
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+QuickJS dump: # bare 1.38.0 quickjs 2026-06-04; sha256 593a2ad834df7780…
+Bare 1.36.0 V8 dump: # bare 1.36.0 v8 14.8.178.31; sha256 1025e11ac7f16efa…
+
+## oldnames: GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2_Usable,-FMA_Usable
+resolved sin -> 0x7b2d0, FMA (fused)
+resolved cos -> 0x7bad0, FMA (fused)
+resolved exp -> 0x79b60, FMA (fused)
+# GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2_Usable,-FMA_Usable; glibc treats as active: FMA=1 AVX=1 AVX2=1
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+Uncaught ModuleError: ADDON_NOT_FOUND: Cannot find addon '.' imported from 'file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/binding.js'
+QuickJS dump: # bare 1.38.0 quickjs 2026-06-04; sha256 9dcc6a909efcc9ef…
+
+## Every million results, compared (sin, cos, exp: inputs whose results differ)
+$ node probes/compare-math.js qjs-default=… qjs-nofma=… qjs-sse2=… qjs-oldnames=… v8-136-default=… v8-136-sse2=…
+qjs-default: # bare 1.38.0 quickjs 2026-06-04
+qjs-nofma: # bare 1.38.0 quickjs 2026-06-04
+qjs-sse2: # bare 1.38.0 quickjs 2026-06-04
+qjs-oldnames: # bare 1.38.0 quickjs 2026-06-04
+v8-136-default: # bare 1.36.0 v8 14.8.178.31
+v8-136-sse2: # bare 1.36.0 v8 14.8.178.31
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs qjs-default: 31360, 30846, 98217; first call 4 (tick 0, particle 4)
+  stdlib vs qjs-nofma: 31430, 30870, 97524; first call 4 (tick 0, particle 4)
+  stdlib vs qjs-sse2: 31430, 30870, 97524; first call 4 (tick 0, particle 4)
+  stdlib vs qjs-oldnames: 31360, 30846, 98217; first call 4 (tick 0, particle 4)
+  stdlib vs v8-136-default: 31430, 30870, 0; first call 4 (tick 0, particle 4)
+  stdlib vs v8-136-sse2: 31430, 30870, 0; first call 4 (tick 0, particle 4)
+  qjs-default vs qjs-nofma: 672, 690, 697; first call 1625 (tick 16, particle 25)
+  qjs-default vs qjs-sse2: 672, 690, 697; first call 1625 (tick 16, particle 25)
+  qjs-default vs qjs-oldnames: 0, 0, 0; first none
+  qjs-default vs v8-136-default: 672, 690, 98217; first call 1625 (tick 16, particle 25)
+  qjs-default vs v8-136-sse2: 672, 690, 98217; first call 1625 (tick 16, particle 25)
+  qjs-nofma vs qjs-sse2: 0, 0, 0; first none
+  qjs-nofma vs qjs-oldnames: 672, 690, 697; first call 1625 (tick 16, particle 25)
+  qjs-nofma vs v8-136-default: 0, 0, 97524; first none
+  qjs-nofma vs v8-136-sse2: 0, 0, 97524; first none
+  qjs-sse2 vs qjs-oldnames: 672, 690, 697; first call 1625 (tick 16, particle 25)
+  qjs-sse2 vs v8-136-default: 0, 0, 97524; first none
+  qjs-sse2 vs v8-136-sse2: 0, 0, 97524; first none
+  qjs-oldnames vs v8-136-default: 672, 690, 98217; first call 1625 (tick 16, particle 25)
+  qjs-oldnames vs v8-136-sse2: 672, 690, 98217; first call 1625 (tick 16, particle 25)
+  v8-136-default vs v8-136-sse2: 0, 0, 0; first none
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs qjs-default] (31360) and [stdlib vs qjs-nofma] (31430): 31059 in common
+  [stdlib vs qjs-default] (31360) and [stdlib vs qjs-sse2] (31430): 31059 in common
+  [stdlib vs qjs-default] (31360) and [stdlib vs qjs-oldnames] (31360): 31360 in common, identical sets
+  [stdlib vs qjs-default] (31360) and [stdlib vs v8-136-default] (31430): 31059 in common
+  [stdlib vs qjs-default] (31360) and [stdlib vs v8-136-sse2] (31430): 31059 in common
+  [stdlib vs qjs-default] (31360) and [qjs-default vs qjs-nofma] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-default vs qjs-sse2] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-default vs v8-136-default] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-default vs v8-136-sse2] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-nofma vs qjs-oldnames] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-sse2 vs qjs-oldnames] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-oldnames vs v8-136-default] (672): 301 in common
+  [stdlib vs qjs-default] (31360) and [qjs-oldnames vs v8-136-sse2] (672): 301 in common
+  [stdlib vs qjs-nofma] (31430) and [stdlib vs qjs-sse2] (31430): 31430 in common, identical sets
+  [stdlib vs qjs-nofma] (31430) and [stdlib vs qjs-oldnames] (31360): 31059 in common
+  [stdlib vs qjs-nofma] (31430) and [stdlib vs v8-136-default] (31430): 31430 in common, identical sets
+  [stdlib vs qjs-nofma] (31430) and [stdlib vs v8-136-sse2] (31430): 31430 in common, identical sets
+  [stdlib vs qjs-nofma] (31430) and [qjs-default vs qjs-nofma] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-default vs qjs-sse2] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-default vs v8-136-default] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-default vs v8-136-sse2] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-nofma vs qjs-oldnames] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-sse2 vs qjs-oldnames] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-oldnames vs v8-136-default] (672): 371 in common
+  [stdlib vs qjs-nofma] (31430) and [qjs-oldnames vs v8-136-sse2] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [stdlib vs qjs-oldnames] (31360): 31059 in common
+  [stdlib vs qjs-sse2] (31430) and [stdlib vs v8-136-default] (31430): 31430 in common, identical sets
+  [stdlib vs qjs-sse2] (31430) and [stdlib vs v8-136-sse2] (31430): 31430 in common, identical sets
+  [stdlib vs qjs-sse2] (31430) and [qjs-default vs qjs-nofma] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-default vs qjs-sse2] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-default vs v8-136-default] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-default vs v8-136-sse2] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-nofma vs qjs-oldnames] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-sse2 vs qjs-oldnames] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-oldnames vs v8-136-default] (672): 371 in common
+  [stdlib vs qjs-sse2] (31430) and [qjs-oldnames vs v8-136-sse2] (672): 371 in common
+  [stdlib vs qjs-oldnames] (31360) and [stdlib vs v8-136-default] (31430): 31059 in common
+  [stdlib vs qjs-oldnames] (31360) and [stdlib vs v8-136-sse2] (31430): 31059 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-default vs qjs-nofma] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-default vs qjs-sse2] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-default vs v8-136-default] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-default vs v8-136-sse2] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-nofma vs qjs-oldnames] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-sse2 vs qjs-oldnames] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-oldnames vs v8-136-default] (672): 301 in common
+  [stdlib vs qjs-oldnames] (31360) and [qjs-oldnames vs v8-136-sse2] (672): 301 in common
+  [stdlib vs v8-136-default] (31430) and [stdlib vs v8-136-sse2] (31430): 31430 in common, identical sets
+  [stdlib vs v8-136-default] (31430) and [qjs-default vs qjs-nofma] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-default vs qjs-sse2] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-default vs v8-136-default] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-default vs v8-136-sse2] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-nofma vs qjs-oldnames] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-sse2 vs qjs-oldnames] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-oldnames vs v8-136-default] (672): 371 in common
+  [stdlib vs v8-136-default] (31430) and [qjs-oldnames vs v8-136-sse2] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-default vs qjs-nofma] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-default vs qjs-sse2] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-default vs v8-136-default] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-default vs v8-136-sse2] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-nofma vs qjs-oldnames] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-sse2 vs qjs-oldnames] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-oldnames vs v8-136-default] (672): 371 in common
+  [stdlib vs v8-136-sse2] (31430) and [qjs-oldnames vs v8-136-sse2] (672): 371 in common
+  [qjs-default vs qjs-nofma] (672) and [qjs-default vs qjs-sse2] (672): 672 in common, identical sets
+  [qjs-default vs qjs-nofma] (672) and [qjs-default vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-default vs qjs-nofma] (672) and [qjs-default vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-default vs qjs-nofma] (672) and [qjs-nofma vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs qjs-nofma] (672) and [qjs-sse2 vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs qjs-nofma] (672) and [qjs-oldnames vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-default vs qjs-nofma] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-default vs qjs-sse2] (672) and [qjs-default vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-default vs qjs-sse2] (672) and [qjs-default vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-default vs qjs-sse2] (672) and [qjs-nofma vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs qjs-sse2] (672) and [qjs-sse2 vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs qjs-sse2] (672) and [qjs-oldnames vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-default vs qjs-sse2] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-default] (672) and [qjs-default vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-default] (672) and [qjs-nofma vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-default] (672) and [qjs-sse2 vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-default] (672) and [qjs-oldnames vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-default] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-sse2] (672) and [qjs-nofma vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-sse2] (672) and [qjs-sse2 vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-sse2] (672) and [qjs-oldnames vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-default vs v8-136-sse2] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-nofma vs qjs-oldnames] (672) and [qjs-sse2 vs qjs-oldnames] (672): 672 in common, identical sets
+  [qjs-nofma vs qjs-oldnames] (672) and [qjs-oldnames vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-nofma vs qjs-oldnames] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-sse2 vs qjs-oldnames] (672) and [qjs-oldnames vs v8-136-default] (672): 672 in common, identical sets
+  [qjs-sse2 vs qjs-oldnames] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+  [qjs-oldnames vs v8-136-default] (672) and [qjs-oldnames vs v8-136-sse2] (672): 672 in common, identical sets
+
+## The QuickJS Bare's results under default, fingerprinted for the cross-platform reference
+$ node probes/fingerprint-math.js qjs-default.txt bare-qjs-glibc
+{"label":"bare-qjs-glibc","header":"# bare 1.38.0 quickjs 2026-06-04","functions":{"sin":{"sha256":"c1cdc9b99a263d935fa93b9c4cb849b3890945ee2c43aa0e7b571f8b7d00a078","beSha256":"0f638ff3946ed28b9ddd585480cc43f72504eafdf0c223f423cafa4fd65d029a","vsStdlib":31360,"diffSetSha256":"3767c3e3c7048b5d7a44b3c1dbf0c3d91ada4b416eefc5cb2458b4085f4846e0","firstDiff":4},"cos":{"sha256":"6ef387cc4e3f95eb5106f4fbd6f1a30d7e83e6e35f7681555223fccf6e02633f","beSha256":"63d9ec6b37ea885c7852b7d74bce39fb1167d008fb6c82454f0868b05b655e5a","vsStdlib":30846,"diffSetSha256":"e8aaf655393cca880302a6d9efd5d076f6cce130aca337dde28d19fa724281df","firstDiff":18},"exp":{"sha256":"86ee79138855f260aea0f6f825959ef97ba9391dd60f421c76891a801f0f0267","beSha256":"053236e63f63f9637a9f642fe4d235efd4539661dd0037f065017692ad7bb2a0","vsStdlib":98217,"diffSetSha256":"46447b8d6ae01bd13caa10859b356ee2ea027751327a27c91ccc74941a7d763c","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
