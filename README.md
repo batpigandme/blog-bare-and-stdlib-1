@@ -35,7 +35,7 @@ See [LICENSE][license].
 
 Copyright © 2026. The Stdlib [Authors][stdlib-authors].
 
-[post]: https://blog.stdlib.io/bare-and-stdlib/
+[post]: https://blog.stdlib.io/holding-the-runtime-still/
 
 [stdlib-authors]: https://github.com/stdlib-js/stdlib/graphs/contributors
 
