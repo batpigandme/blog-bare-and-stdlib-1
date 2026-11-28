@@ -1,0 +1,39 @@
+# 2026-10-27T11:44:42Z
+# --- machine fingerprint
+# uname -srm: Linux 6.18.44-fc-v165 x86_64
+# os-release: "Ubuntu 24.04.5 LTS"
+# cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+# node v24.19.0 (linux-x64), v8 13.6.233.17-node.51, npm 11.17.0
+# bare v1.36.0, Bare.versions {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}, Bare.Addon.host linux-x64
+# bare: lockfile 1.36.0 sha512-hnjoN4ZLMZwwKb8tts/TeLPuuqDROg85Cv/hcRJDecRypRxdd4IXVvnQzEm74DBNdeCbos6BLZJv/tyZ+OvKUg==; installed 1.36.0
+# bare-runtime: lockfile 1.36.0 sha512-Y4CAdEX8vPDq+o6g7Iqbm2rtiFOa/CJF1b3RmiwLjpZUzCme6sYUX6qjVDywDeKDHTzJorFJN5MyidC4Zx7QZA==; installed 1.36.0
+# bare-runtime-linux-x64: lockfile 1.36.0 sha512-PBywp7WONAjuqsKc4VPqlmr33Ij4ugbNPd/xw2kwIO6OxsWhRT3t2HkHhvySjaxq7R6FDybec/fveW0EcBpKQQ==; installed 1.36.0
+# runtime binary sha256: e0b1e662594aad2a8fb62fb99fe680b5cae59ea9c207db7eb2bd583a604af560
+
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+$ bare bare/run.js stdlib
+stdlib bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ bare bare/run.js control
+control bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162
+
+$ node probes/dump-math-stdout.js; bare probes/dump-math-stdout.js; node probes/fingerprint-math.js …
+{"label":"node-linux-x64","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"f2b3dc038303bcd8049fc336744aeb77b9d11cb2a8d44fa42d3d5a44edb75113","vsStdlib":9330,"diffSetSha256":"2916f1fc27b3ffff0b899142c67579f048f85e7b6f12f21646d0b2516cfdc26b","firstDiff":69},"cos":{"sha256":"382856a943d1d2cecfa2fa79e68c2742e1d7dcb10055578b6f9b9f2e370b673b","vsStdlib":9097,"diffSetSha256":"f58f952f8525f74b02ff01313492389f0fa33b90b122304c05de8fa84bb595e0","firstDiff":45},"exp":{"sha256":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-v8-linux-x64","header":"# bare 1.36.0 v8 14.8.178.31","functions":{"sin":{"sha256":"9645bf3883d5f6a1f6609963c32f965504f36cb12c6667b65870d6cfb1f626c3","vsStdlib":31430,"diffSetSha256":"f7ed87673bb770b9d011cd2d8ef864253ff08be83e53b358f509ce348caa7c0e","firstDiff":4},"cos":{"sha256":"9b631f21ef3ab43db97f4fa8d9e9523f46c0d30df59671c7816a8d5d27a38fb6","vsStdlib":30870,"diffSetSha256":"e04536414d972bb8dfe1b744c23f36a53a4c62af64a214bf15bbbf98ce4a1d39","firstDiff":18},"exp":{"sha256":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+
+stdlib on this machine matches the linux-x64 reference: true
+
+node-linux-x64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 9330; bit-identical to node-glibc, node-musl
+  cos: differs from stdlib on 9097; bit-identical to node-glibc, node-musl
+  exp: differs from stdlib on 0; bit-identical to node-glibc, node-musl, bare-v8-glibc
+
+bare-v8-linux-x64  (bare 1.36.0 v8 14.8.178.31)
+  sin: differs from stdlib on 31430; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 30870; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 0; bit-identical to node-glibc, node-musl, bare-v8-glibc
+
+--- how to read this
+REPEATED: bit-identical to 1 earlier run(s) on this host: cross-platform-linux-x64-20261027.txt.

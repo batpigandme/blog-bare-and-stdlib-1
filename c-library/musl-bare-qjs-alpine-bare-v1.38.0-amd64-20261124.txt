@@ -1,0 +1,57 @@
+
+$ cat /etc/alpine-release
+3.24.1
+[exit 0]
+
+$ uname -srm
+Linux 7.2.12-orbstack-00394-gbecdd6130068 x86_64
+[exit 0]
+
+$ sh -c ldd 2>&1 | head -2
+musl libc (x86_64)
+Version 1.2.6
+[exit 0]
+
+$ sha256sum /bare
+4894c5c8b8608b4350be85dee8e3d606cda7e3801c9cfcabc1f711fb01d72012  /bare
+[exit 0]
+
+$ /bare --version
+Segmentation fault
+[exit 139]
+
+$ /bare -p JSON.stringify(Bare.versions)
+Segmentation fault
+[exit 139]
+
+$ /bare -p Bare.Addon.host
+Segmentation fault
+[exit 139]
+
+$ /bare bare/run.js stdlib
+Segmentation fault
+[exit 139]
+
+$ /bare bare/run.js stdlib
+Segmentation fault
+[exit 139]
+
+$ /bare bare/run.js control
+Segmentation fault
+[exit 139]
+
+$ /bare bare/run.js control
+Segmentation fault
+[exit 139]
+
+$ /bare bare/run.js native
+Segmentation fault
+[exit 139]
+
+$ /bare bare/run.js native
+Segmentation fault
+[exit 139]
+
+$ /bare probes/dump-math-stdout.js > /out/bare-qjs-musl-on-alpine.txt
+Segmentation fault
+[exit 139]

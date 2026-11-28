@@ -1,0 +1,20 @@
+# Canonical expected hash for the stdlib-backed demo.
+#
+# Configuration:
+#   seed   = 1234
+#   ticks  = 10000
+#   N      = 100 particles
+#   sim    = src/sim-stdlib.js (run via src/run-stdlib.js)
+#   hash   = SHA-256 over the final Float64Array state, big-endian per
+#            IEEE-754 double, two 32-bit words per value (see src/hash-state.js).
+#
+# Any conforming engine that runs the same source against the same
+# stdlib package versions should produce this exact digest.
+#
+# Captured from:
+#   - Node v22.22.0 (V8) on Linux/aarch64                    -> match
+#   - Bun  v1.3.14   (JavaScriptCore) on Linux/aarch64        -> match
+#   - Two consecutive Node runs                                -> match
+#   - Two consecutive Bun runs                                 -> match
+
+cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500

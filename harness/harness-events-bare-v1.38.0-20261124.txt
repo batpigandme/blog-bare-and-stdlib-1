@@ -1,0 +1,60 @@
+# stdlib 48e4ff7ab1d498ddd9405570ac0ee2fb369fcfc4, sparse closure of 279 package directories
+# rsync not found; using the Python stand-in for make-closure.js's copy
+stdlib commit 48e4ff7ab1d498ddd9405570ac0ee2fb369fcfc4
+packages copied: 279; named but not found: []
+imports.json: 116 entries, 4 overridden
+# bare-node-runtime 1.5.2; bare-process 4.5.1; bare-events 2.9.2; events 3.3.0; readable-stream 2.3.8; debug 2.6.9
+# harness-timing@ /tmp/bare-p2p-harness-events/ht
+# `-- bare-node-runtime@1.5.2
+#   +-- bare-process@4.5.1
+#   `-- bare-utils@1.6.0
+#     `-- bare-stylize@0.0.1
+#       `-- bare-process@4.5.1 deduped
+# 
+# node_modules/bare-events/index.js:116:module.exports = exports = class EventEmitter {
+# node_modules/events/events.js:53:function EventEmitter() {
+
+== v1.38.0 {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}
+-- inherit-probe.js
+class Foo extends EE, super(): ok (listener fired 1x, instanceof true)
+function Foo() { EE.call( this ); } + Object.create: TypeError: Class constructor EventEmitter cannot be invoked without 'new'
+function Foo() { return Reflect.construct( EE, [], Foo ); } + Object.create: ok (listener fired 1x)
+-- what each global import provides
+bare-process/global        process.versions.node=undefined; typeof process.on=function; typeof process.stdout=object
+bare-node-runtime/global   process.versions.node=24.21.0; typeof process.on=function; typeof process.stdout=object
+-- bench-loop.js under each setup (first Uncaught line and the next frame, or the harness's last line)
+as shipped (host-bare.js)                                    # ok
+without bare-node-runtime/global                             Uncaught ReferenceError: process is not defined     at file://<work>/ht/node_modules/debug/src/node.js:34:35 
+
+without the import map                                       Uncaught ModuleError: MODULE_NOT_FOUND: Cannot find module 'tty' imported from 'file://<work>/ht/node_modules/debug/src/node.js'     at notFound (bare:/bare.bundle/node_modules/bare-module/lib/loader.js:1301:21) 
+
+bare-node-runtime's own map, events/stream not overridden    Uncaught TypeError: Class constructor EventEmitter cannot be invoked without 'new'     at new Runner (file://<work>/ht/node_modules/@stdlib/bench/harness/lib/runner/index.js:51:15) 
+
+bare-process/global only, events/stream overridden           # ok
+bare-process/global only, bare-node-runtime's own map        Uncaught TypeError: Class constructor EventEmitter cannot be invoked without 'new'     at new Runner (file://<work>/ht/node_modules/@stdlib/bench/harness/lib/runner/index.js:51:15) 
+
+
+== v1.38.0 {"bare":"1.38.0","uv":"1.53.0","quickjs":"2026-06-04"}
+-- inherit-probe.js
+class Foo extends EE, super(): ok (listener fired 1x, instanceof true)
+function Foo() { EE.call( this ); } + Object.create: TypeError: class constructors must be invoked with 'new'
+function Foo() { return Reflect.construct( EE, [], Foo ); } + Object.create: ok (listener fired 1x)
+-- what each global import provides
+bare-process/global        process.versions.node=undefined; typeof process.on=function; typeof process.stdout=object
+bare-node-runtime/global   Uncaught Error: Unsupported operation
+-- bench-loop.js under each setup (first Uncaught line and the next frame, or the harness's last line)
+as shipped (host-bare.js)                                    Uncaught Error: Unsupported operation     at BroadcastChannel (file://<work>/ht/node_modules/bare-broadcast-channel/index.js:14:35) 
+
+without bare-node-runtime/global                             Uncaught ReferenceError: 'process' is not defined     at <anonymous> (file://<work>/ht/node_modules/debug/src/node.js:35:35) 
+
+without the import map                                       Uncaught Error: Unsupported operation     at BroadcastChannel (file://<work>/ht/node_modules/bare-broadcast-channel/index.js:14:35) 
+
+bare-node-runtime's own map, events/stream not overridden    Uncaught Error: Unsupported operation     at BroadcastChannel (file://<work>/ht/node_modules/bare-broadcast-channel/index.js:14:35) 
+
+bare-process/global only, events/stream overridden           # ok
+bare-process/global only, bare-node-runtime's own map        Uncaught TypeError: class constructors must be invoked with 'new'     at EventEmitter (file://<work>/ht/node_modules/bare-events/index.js:118:3) 
+
+
+real	0m45.420s
+user	0m31.342s
+sys	0m8.318s

@@ -1,0 +1,56 @@
+
+$ cat /etc/alpine-release
+3.24.1
+[exit 0]
+
+$ uname -srm
+Linux 6.18.44-fc-v165 x86_64
+[exit 0]
+
+$ sh -c ldd 2>&1 | head -2
+musl libc (x86_64)
+Version 1.2.6
+[exit 0]
+
+$ sha256sum /bare
+d39d0f43a27247a472ddad7434ba91b61a7dc3caf80d0b81b1ec8c83db552431  /bare
+[exit 0]
+
+$ /bare --version
+v1.36.0
+[exit 0]
+
+$ /bare -p JSON.stringify(Bare.versions)
+{"bare":"1.36.0","uv":"1.53.0","quickjs":"2026-06-04"}
+[exit 0]
+
+$ /bare -p Bare.Addon.host
+linux-x64-musl
+[exit 0]
+
+$ /bare bare/run.js stdlib
+stdlib bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /bare bare/run.js stdlib
+stdlib bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /bare bare/run.js control
+control bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /bare bare/run.js control
+control bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /bare bare/run.js native
+native bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=d7f9052ba50818d7949561a3da1fc35c1effba4fce2f3e94edd59185b217157d
+[exit 0]
+
+$ /bare bare/run.js native
+native bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=a71237bb30baeff385edb0a436275d0044addaf3e28b67cbd9ffd42ad73f93a1
+[exit 0]
+
+$ /bare probes/dump-math-stdout.js > /out/bare-qjs-musl-on-alpine.txt
+[exit 0]

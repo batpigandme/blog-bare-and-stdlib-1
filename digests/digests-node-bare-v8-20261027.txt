@@ -1,0 +1,35 @@
+expected stdlib digest: cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+
+--- stdlib
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+
+--- control
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162
+
+--- native
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=ca499401f10c43f2cf4d6784cceee7d824eab8ae9bab0662d422fc70a191f11a
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=ed1b51e82cdce9ae653b2a667c726695d2c72da281a436cb6ca039b26b11a7d8
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=74af8811a7d3346f39d5f04d653845c7305e3b4c819b546b12d4d174579f0a2f
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=e12322e1022244bfbaa171b4188cfe4008c37383bc2568af898ece4402092388

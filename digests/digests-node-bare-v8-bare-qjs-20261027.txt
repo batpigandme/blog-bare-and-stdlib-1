@@ -1,0 +1,49 @@
+expected stdlib digest: cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+
+--- stdlib
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ /tmp/claude-0/-home-user/73616a3b-703e-5d10-affd-fa908815c38d/scratchpad/build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ /tmp/claude-0/-home-user/73616a3b-703e-5d10-affd-fa908815c38d/scratchpad/build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+
+--- control
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=8c5e078f6b06c021241a884a954d685c12f6e1af52ad9813527a687141728162
+$ /tmp/claude-0/-home-user/73616a3b-703e-5d10-affd-fa908815c38d/scratchpad/build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+$ /tmp/claude-0/-home-user/73616a3b-703e-5d10-affd-fa908815c38d/scratchpad/build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+
+--- native
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=96bef9f7ebd69e1b2c3dd85e2062489d10a93b67a0c421009e598f55868f15df
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 sha256=2ebcf2671491f14f1f098d0d00b8cda9642819771a5a234426e2c3ea9b59f0b7
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=982fd03b72fd4c52dd6d27fb160bced3ffd71e1137bbb4e6a1cafc677d6da7c0
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.36.0 v8 14.8.178.31 linux-x64 seed=1234 ticks=10000 sha256=bb39f2ba8efaccfa82fb5a00cd6f40ea840d9b8fa721fad841eb878717a7904d
+$ /tmp/claude-0/-home-user/73616a3b-703e-5d10-affd-fa908815c38d/scratchpad/build/bare/build-qjs/bin/bare bare/run.js native
+native bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 sha256=d772a568a5fe6bfa0248ec6d13a0d659a7f8e207da1e79e4be52e73604628e97
+$ /tmp/claude-0/-home-user/73616a3b-703e-5d10-affd-fa908815c38d/scratchpad/build/bare/build-qjs/bin/bare bare/run.js native
+native bare 1.36.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 sha256=8c06842a15065dbcd2306f350673bf375cee575c3acfb1069c91e42d6a3ef6c9

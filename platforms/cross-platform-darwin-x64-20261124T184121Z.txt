@@ -1,0 +1,48 @@
+# 2026-11-24T18:41:23Z
+# reference: runs/math-fingerprints-linux-x64-bare-v1.38.0-20261124.jsonl
+# --- machine fingerprint
+# uname -srm: Darwin 25.6.0 x86_64
+# macOS: 26.7.3 (build 25G342)
+# cpu: Apple M1 Pro
+# rosetta (sysctl.proc_translated, 1 = translated): 1
+# node v24.19.0 (darwin-x64), v8 13.6.233.17-node.51, npm 11.17.0
+# node baseline: v24.19.0 (matches)
+# bare v1.38.0, Bare.versions {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}, Bare.Addon.host darwin-x64
+# bare: lockfile 1.38.0 sha512-fIgn6qCcuqYBO060lktG05IEvrESHA3gaeFfhuzxUnuPPOos3nqAoEbMDfDKSbx8ROXXQpb0sldfofVPodpw+A==; installed 1.38.0
+# bare-runtime: lockfile 1.38.0 sha512-Hat5QDcbNIBKHqAW6fuOimus/3g2JkF/gtsTp3hYZ+MhfOwa9Nq4bB4dDqysu18tOmCR35CyUMqfHtBZrgBvcQ==; installed 1.38.0
+# bare-runtime-darwin-x64: lockfile 1.38.0 sha512-1mN8S7eLiDAtIV9E1UdxeAlGR44hpR6DO4wYKROeJxow1vnEO38RVFsZr1W/U3otxT2nWNjRQwloBh8A5V7/9A==; installed 1.38.0
+# runtime binary sha256: 222e68c3d4cb5f01442a99910a0cca9fb802d8b7376866ad63f0ce2601af8b5c
+
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+$ bare bare/run.js stdlib
+stdlib bare 1.38.0 v8 15.7.112.12 darwin-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ bare bare/run.js control
+control bare 1.38.0 v8 15.7.112.12 darwin-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=fb6727b4432d8a98bef810d8f45866eb0b28c0c9ef9a6d4d557d41431d74c552
+
+$ node probes/dump-math-stdout.js; bare probes/dump-math-stdout.js; node probes/fingerprint-math.js …
+{"label":"node-darwin-x64","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"f2b3dc038303bcd8049fc336744aeb77b9d11cb2a8d44fa42d3d5a44edb75113","beSha256":"4580d64db9a0d48cfceb4707e3ae06977bbf0bd08314f81da339eb81860caf01","vsStdlib":9330,"diffSetSha256":"2916f1fc27b3ffff0b899142c67579f048f85e7b6f12f21646d0b2516cfdc26b","firstDiff":69},"cos":{"sha256":"382856a943d1d2cecfa2fa79e68c2742e1d7dcb10055578b6f9b9f2e370b673b","beSha256":"3e860b31772e7a0c57d8a91cb8310bb789b12fabb63771eb296977ba21a14d9e","vsStdlib":9097,"diffSetSha256":"f58f952f8525f74b02ff01313492389f0fa33b90b122304c05de8fa84bb595e0","firstDiff":45},"exp":{"sha256":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f","beSha256":"9989dc5af0f71a0969607c5283f3e425f3de87102ea48d27c2bd60bcbd9b808e","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-v8-darwin-x64","header":"# bare 1.38.0 v8 15.7.112.12","functions":{"sin":{"sha256":"612bd93bfcc1537eacbdeb971ca9c819fa2350922fef5d61a9de21671502d20f","beSha256":"38d1e2cfe3bb205938942b348d3817d77bc181f38acacb896e17f5ab8c0d2afc","vsStdlib":31670,"diffSetSha256":"6020944a47f5d2a595bad27f7eeaee09f3299a1e86d2c52e2ab0a47650187011","firstDiff":4},"cos":{"sha256":"7411013589043b4c4fd59db0f435c80ad2f1a7be90ae13d21aa97454001aa1af","beSha256":"a947df484844c49b7eb7391ea14da1ca84f8648eeea7b84b6193e81281ca7472","vsStdlib":31123,"diffSetSha256":"42e1b5d3e879c0eed61a8c8d86e78d0323fc4f5d146837a3a7128c497a02170d","firstDiff":18},"exp":{"sha256":"bbcee1549621e37b482c6bf9e89aa4b925105d7ec1c2be8918232e3606fae945","beSha256":"95e5405d041ab868a28cba336714aa21153edc5c8d88c4743f9b8ef2a8276f7c","vsStdlib":98220,"diffSetSha256":"e49403db70ee2bd6d9df4ed801a1254707ee8059ef9486ebaedbedae93a336b8","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+
+stdlib on this machine matches the linux-x64 reference: true
+
+node-darwin-x64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 9330; bit-identical to node-glibc, node-musl
+  cos: differs from stdlib on 9097; bit-identical to node-glibc, node-musl
+  exp: differs from stdlib on 0; bit-identical to node-glibc, node-musl, bare-v8-glibc-1.36.0; no bit-level reference for exp in bare-v8-glibc (98220 there), bare-qjs-glibc (98217 there)
+
+bare-v8-darwin-x64  (bare 1.38.0 v8 15.7.112.12)
+  sin: differs from stdlib on 31670; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 31123; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 98220; bit-identical to NONE of the linux-x64 runs; no bit-level reference for exp in bare-v8-glibc (98220 there), bare-qjs-glibc (98217 there)
+
+--- how to read this
+DIFFERENT HOST: the reference is linux-x64 and this host is darwin-x64.
+  Only the operating system differs (same architecture). A mismatch points at the OS or at how
+  this platform's Bare was built, not at the architecture.
+REPEATED: bit-identical to 1 earlier run(s) on this host in this configuration: cross-platform-darwin-x64-20261124T184057Z.txt.
+OTHER CONFIGURATIONS on this host, compared as arms, not repeats (they say nothing about stability):
+  cross-platform-darwin-x64-20261027T123034Z.txt: differs in bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: c3fddaf4792a7dbb0a86c20ccc01b432027687bedba7717dd2b0d60266cbcca0; here: 222e68c3d4cb5f01442a99910a0cca9fb802d8b7376866ad63f0ce2601af8b5c), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.
+  cross-platform-darwin-x64-20261027T123054Z.txt: differs in bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: c3fddaf4792a7dbb0a86c20ccc01b432027687bedba7717dd2b0d60266cbcca0; here: 222e68c3d4cb5f01442a99910a0cca9fb802d8b7376866ad63f0ce2601af8b5c), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.

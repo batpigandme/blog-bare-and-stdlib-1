@@ -1,0 +1,24 @@
+{
+  "name": "reproducible-lockstep-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pinned copy of the lockstep simulation: plain JS (Math.*) vs stdlib-js, hashed with SHA-256.",
+  "main": "src/run-stdlib.js",
+  "scripts": {
+    "run-native": "node src/run-native.js",
+    "run-stdlib": "node src/run-stdlib.js"
+  },
+  "dependencies": {
+    "@stdlib/fs-read-file": "0.2.3",
+    "@stdlib/math-base-special-cos": "0.3.1",
+    "@stdlib/math-base-special-exp": "0.2.5",
+    "@stdlib/math-base-special-sin": "0.3.1",
+    "@stdlib/number-float64-base-to-words": "0.2.3",
+    "@stdlib/random-base-mt19937": "0.2.3",
+    "@stdlib/string-base-lowercase": "0.4.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "Apache-2.0"
+}

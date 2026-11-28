@@ -1,0 +1,21 @@
+# 2026-11-24T19:09:26Z;   LLVM version 23.1.5
+
+== musl-sysroot-aarch64-linux-musl@0.1.1, usr/lib/libc.a sha256 4323d200fb7511525c8ef95c4a42bc88f46dd68c00ba09b3dc1b655a3044cac4
+sin.lo             0
+cos.lo             0
+__sin.lo           9
+__cos.lo           6
+__rem_pio2.lo      13
+__rem_pio2_large.lo 6
+exp.lo             10
+exp_data.lo        0
+
+== musl-sysroot-x86_64-linux-musl@0.1.1, usr/lib/libc.a sha256 3293eb836458c172244bbef36f1fdece262c23543797b63c28217c359992f721
+sin.lo             0
+cos.lo             0
+__sin.lo           0
+__cos.lo           0
+__rem_pio2.lo      0
+__rem_pio2_large.lo 0
+exp.lo             0
+exp_data.lo        0

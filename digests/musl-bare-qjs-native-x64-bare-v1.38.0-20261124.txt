@@ -1,0 +1,97 @@
+# 2026-11-24T19:54:10Z native, no container; host Linux 6.18.44-fc-v819 x86_64, ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+
+$ uname -srm
+Linux 6.18.44-fc-v819 x86_64
+[exit 0]
+
+$ file /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare
+/home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+[exit 0]
+
+$ sh -c ldd '/home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare' 2>&1 | head -2
+	not a dynamic executable
+[exit 0]
+
+$ sha256sum /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare
+7176c391a2adb49d4e858224523ecf2bd22b24fa743b34609a61a7617a2ad96c  /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare --version
+v1.38.0
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare -p JSON.stringify(Bare.versions)
+{"bare":"1.38.0","uv":"1.53.0","quickjs":"2026-06-04"}
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare -p Bare.Addon.host
+linux-x64-musl
+[exit 0]
+
+# musl-sysroot-x86_64-linux-musl 0.1.1; libc.a sha256 3293eb836458c172244bbef36f1fdece262c23543797b63c28217c359992f721
+# musl version string in libc.a: 1.2.6
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare bare/run.js native
+native bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=3bc11870e336411dc7ce1ca78d4e624837aad93b39b029f0107325e814596d30
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs-musl/bin/bare bare/run.js native
+native bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=js-sha256 sha256=3e7c1fdb5770fda1cd35f9a006f703c822dc331cadd300f56734fb003a89494c
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+[exit 0]
+
+$ bare-qjs-musl probes/dump-math-stdout.js; bare-qjs-glibc probes/dump-math-stdout.js, with no tunable and with glibc.cpu.hwcaps=-AVX2,-FMA
+[exit 0] musl dump sha256 9c087d075515d397…
+[exit 0] glibc (fused) dump sha256 9dcc6a909efcc9ef…
+[exit 0] glibc (unfused) dump sha256 593a2ad834df7780…
+
+$ node probes/compare-math.js qjs-musl=… qjs-glibc-fma=… qjs-glibc-nofma=…
+qjs-musl: # bare 1.38.0 quickjs 2026-06-04
+qjs-glibc-fma: # bare 1.38.0 quickjs 2026-06-04
+qjs-glibc-nofma: # bare 1.38.0 quickjs 2026-06-04
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs qjs-musl: 0, 0, 97524; first none
+  stdlib vs qjs-glibc-fma: 31360, 30846, 98217; first call 4 (tick 0, particle 4)
+  stdlib vs qjs-glibc-nofma: 31430, 30870, 97524; first call 4 (tick 0, particle 4)
+  qjs-musl vs qjs-glibc-fma: 31360, 30846, 697; first call 4 (tick 0, particle 4)
+  qjs-musl vs qjs-glibc-nofma: 31430, 30870, 0; first call 4 (tick 0, particle 4)
+  qjs-glibc-fma vs qjs-glibc-nofma: 672, 690, 697; first call 1625 (tick 16, particle 25)
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs qjs-glibc-fma] (31360) and [stdlib vs qjs-glibc-nofma] (31430): 31059 in common
+  [stdlib vs qjs-glibc-fma] (31360) and [qjs-musl vs qjs-glibc-fma] (31360): 31360 in common, identical sets
+  [stdlib vs qjs-glibc-fma] (31360) and [qjs-musl vs qjs-glibc-nofma] (31430): 31059 in common
+  [stdlib vs qjs-glibc-fma] (31360) and [qjs-glibc-fma vs qjs-glibc-nofma] (672): 301 in common
+  [stdlib vs qjs-glibc-nofma] (31430) and [qjs-musl vs qjs-glibc-fma] (31360): 31059 in common
+  [stdlib vs qjs-glibc-nofma] (31430) and [qjs-musl vs qjs-glibc-nofma] (31430): 31430 in common, identical sets
+  [stdlib vs qjs-glibc-nofma] (31430) and [qjs-glibc-fma vs qjs-glibc-nofma] (672): 371 in common
+  [qjs-musl vs qjs-glibc-fma] (31360) and [qjs-musl vs qjs-glibc-nofma] (31430): 31059 in common
+  [qjs-musl vs qjs-glibc-fma] (31360) and [qjs-glibc-fma vs qjs-glibc-nofma] (672): 301 in common
+  [qjs-musl vs qjs-glibc-nofma] (31430) and [qjs-glibc-fma vs qjs-glibc-nofma] (672): 371 in common
+
+$ node probes/fingerprint-math.js qjs-musl.txt bare-qjs-musl
+{"label":"bare-qjs-musl","header":"# bare 1.38.0 quickjs 2026-06-04","functions":{"sin":{"sha256":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","beSha256":"17ae39454aa1498f836202b50ca435a936f20e86a126fd30c56b96ce7aef0919","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null},"cos":{"sha256":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","beSha256":"f2f3fd228dc26b298854b5c98a3daef2e6676d04d283b54a78ebd92801f0c17a","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null},"exp":{"sha256":"48019d657309635e6203e7acd609c74a9443e331adc6698f22ad1348b98f319d","beSha256":"349c8bb560acc5c32ed5bb79d8eaacaead07c8ca280c59ab28730f5b0d9735ab","vsStdlib":97524,"diffSetSha256":"976af40d95a95c149ea17fe5af460f3b99d8f1a30889a6c5c3abc6fb0cdfd5d9","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}

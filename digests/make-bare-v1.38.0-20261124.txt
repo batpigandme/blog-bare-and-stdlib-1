@@ -1,0 +1,110 @@
+node v24.19.0
+cd demo && npm ci --no-audit --no-fund
+
+added 229 packages in 2s
+cd bare && npm ci --no-audit --no-fund
+
+added 38 packages in 1s
+cd addon && npm ci --no-audit --no-fund
+
+added 14 packages in 311ms
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+GATE OK: matches EXPECTED_HASH.txt
+BARE_QJS="/home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare" scripts/run-digests.sh
+expected stdlib digest: cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+
+--- stdlib
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+
+--- control
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=fb6727b4432d8a98bef810d8f45866eb0b28c0c9ef9a6d4d557d41431d74c552
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=fb6727b4432d8a98bef810d8f45866eb0b28c0c9ef9a6d4d557d41431d74c552
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+
+--- native
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=5e96aaf5d96c9c698cb391ffc06af377cee8d6aa0a5588f873365236fa9b8eff
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=a5768fe06f6080a6cbc7b477e8af57b8d187ffe1b9939c07a2eb88a714234bf1
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=f1b94c5098af33e36a4ee015350118a6a7ae27048ff265f38f1792ab7e3778da
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=74a2b713d7a67734f5167459cb8bce97a7c38e7f8a420d4a28429cb9890be642
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js native
+native bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=803fc44247ffad4724a0261caf003496b8c1493e5f6180d1735b43ba2c4f4fd8
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/run.js native
+native bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=e11861d8ac6ff0cb12d0e5bbd7abe283cfaf5978a0448d390030ee563f4572b3
+BARE_QJS="/home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare" scripts/build-addon.sh
+
+$ npm ci
+
+added 14 packages, and audited 15 packages in 436ms
+
+found 0 vulnerabilities
+[exit 0]
+
+$ npx -y bare-make@2.1.0 generate --no-cache
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/build
+[exit 0]
+
+$ npx -y bare-make@2.1.0 build
+[1/2] Building C object CMakeFiles/bare-p2p-addon-1.0.0-33c920ff.dir/binding.c.o
+[2/2] Linking C shared library bare-p2p-addon@1.bare
+[exit 0]
+
+$ npx -y bare-make@2.1.0 install
+-- Install configuration: "Release"
+-- Installing: /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/prebuilds/linux-x64/bare-p2p-addon.bare
+[exit 0]
+
+$ file prebuilds/linux-x64/bare-p2p-addon.bare
+prebuilds/linux-x64/bare-p2p-addon.bare: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+[exit 0]
+
+$ node bare/node_modules/bare/bin/bare addon/test.js
+require.addon(): hello() = Hello from C
+new Bare.Addon(url): url = file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/prebuilds/linux-x64/bare-p2p-addon.bare
+Bare.Addon.host = linux-x64 ; loaded = true
+same exports object as require.addon(): false
+bare 1.38.0 v8 15.7.112.12: C sin differs from Math.sin on 1360 of 1000000, from stdlib sin on 31360
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare addon/test.js
+require.addon(): hello() = Hello from C
+new Bare.Addon(url): url = file:///home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/addon/prebuilds/linux-x64/bare-p2p-addon.bare
+Bare.Addon.host = linux-x64 ; loaded = true
+same exports object as require.addon(): false
+bare 1.38.0 quickjs 2026-06-04: C sin differs from Math.sin on 0 of 1000000, from stdlib sin on 31360
+[exit 0]
+
+real	0m23.801s
+user	0m22.878s
+sys	0m3.349s

@@ -1,0 +1,10 @@
+# Excerpt of clean-checkout-make-darwin-arm64-bare-v1.38.0-20261124.txt.gz
+# SHA-256 of the full log (the .gz file): 82c88f223262dd3f6bb295d70bf9e25bac9a360ab139a4c37c43aad3ce52c03a
+# full log kept privately
+# Lines 1069, 1072, 1085, 1087, 1099, and 1101 of the uncompressed log, byte for byte: the QuickJS Bare's digests, on macOS arm64, Bare 1.38.0, 24 November 2026.
+stdlib bare 1.38.0 quickjs 2026-06-04 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+stdlib bare 1.38.0 quickjs 2026-06-04 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+control bare 1.38.0 quickjs 2026-06-04 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=4c800edaccbce655e27e189486f35c50bc40e03d0715b8556bf2cb05f90f5d1d
+control bare 1.38.0 quickjs 2026-06-04 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=4c800edaccbce655e27e189486f35c50bc40e03d0715b8556bf2cb05f90f5d1d
+native bare 1.38.0 quickjs 2026-06-04 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=7065cd59bd8853158a1e7f2abf508a21ffcb4df314763941f746db6bfa785578
+native bare 1.38.0 quickjs 2026-06-04 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=a731a2377613a5d8e66d34f1280e5c9bd091696511aedcb108d534d4b6300f95

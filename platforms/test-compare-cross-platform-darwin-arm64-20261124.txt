@@ -1,0 +1,12 @@
+# 2026-11-24T18:42:01Z make test, Darwin 25.6.0 arm64
+scripts/test-compare-cross-platform.sh
+ok    same configuration, same results
+ok    same configuration, one hash altered
+ok    different Node, different results: an arm
+ok    different Node, different results: not a disagreement
+ok    older transcript without a binary hash
+ok    1.36.0 Bare against the 1.38.0 reference: matches the -1.36.0 entry
+ok    1.36.0 Bare against the 1.38.0 reference: exp has no hash in the 1.38.0 entries
+ok    1.38.0 Bare matches the 1.38.0 entry by beSha256
+ok    1.38.0 Bare with beSha256 altered matches nothing
+[exit 0]

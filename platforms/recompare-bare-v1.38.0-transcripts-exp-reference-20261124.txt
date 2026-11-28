@@ -1,0 +1,58 @@
+# 2026-11-24T19:53:26Z each committed Bare 1.38.0 make cross-platform transcript from the macOS addendum, its fingerprint lines compared again with probes/compare-cross-platform.js against the reference completed from the native x86_64 run. Nothing re-run; the second transcript of each pair.
+# reference: runs/math-fingerprints-linux-x64-bare-v1.38.0-exp-20261124.jsonl
+
+## runs/cross-platform-darwin-arm64-20261124T182916Z.txt
+stdlib on this machine matches the linux-x64 reference: true
+
+node-darwin-arm64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 15042; bit-identical to NONE of the linux-x64 runs
+  cos: differs from stdlib on 13439; bit-identical to NONE of the linux-x64 runs
+  exp: differs from stdlib on 480; bit-identical to NONE of the linux-x64 runs
+
+bare-v8-darwin-arm64  (bare 1.38.0 v8 15.7.112.12)
+  sin: differs from stdlib on 31670; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 31123; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 98220; bit-identical to bare-v8-glibc
+
+
+## runs/cross-platform-darwin-x64-20261124T184121Z.txt
+stdlib on this machine matches the linux-x64 reference: true
+
+node-darwin-x64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 9330; bit-identical to node-glibc, node-musl
+  cos: differs from stdlib on 9097; bit-identical to node-glibc, node-musl
+  exp: differs from stdlib on 0; bit-identical to node-glibc, node-musl, bare-v8-glibc-1.36.0
+
+bare-v8-darwin-x64  (bare 1.38.0 v8 15.7.112.12)
+  sin: differs from stdlib on 31670; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 31123; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 98220; bit-identical to bare-v8-glibc
+
+
+## runs/cross-platform-linux-arm64-20261124T185713Z.txt
+stdlib on this machine matches the linux-x64 reference: true
+
+node-linux-arm64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 15042; bit-identical to NONE of the linux-x64 runs
+  cos: differs from stdlib on 13439; bit-identical to NONE of the linux-x64 runs
+  exp: differs from stdlib on 480; bit-identical to NONE of the linux-x64 runs
+
+bare-v8-linux-arm64  (bare 1.38.0 v8 15.7.112.12)
+  sin: differs from stdlib on 31670; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 31123; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 98220; bit-identical to bare-v8-glibc
+
+
+## runs/cross-platform-linux-x64-20261124T191748Z.txt
+stdlib on this machine matches the linux-x64 reference: true
+
+node-linux-x64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 9330; bit-identical to node-glibc, node-musl
+  cos: differs from stdlib on 9097; bit-identical to node-glibc, node-musl
+  exp: differs from stdlib on 0; bit-identical to node-glibc, node-musl, bare-v8-glibc-1.36.0
+
+bare-v8-linux-x64  (bare 1.38.0 v8 15.7.112.12)
+  sin: differs from stdlib on 31670; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 31123; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 98220; bit-identical to bare-v8-glibc
+

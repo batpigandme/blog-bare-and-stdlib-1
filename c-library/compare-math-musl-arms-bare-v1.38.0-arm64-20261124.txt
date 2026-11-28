@@ -1,0 +1,138 @@
+# glibc host: "Debian GNU/Linux 12 (bookworm)" aarch64, ldd (Debian GLIBC 2.36-9+deb12u14) 2.36
+# {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"} (npm); {"bare":"1.38.0","uv":"1.53.0","quickjs":"2026-06-04"} (QuickJS, built in the image)
+# compared on: Darwin 25.6.0 arm64 (the Docker host; the dumps above were made in the containers)
+$ cmp bare-qjs-musl-on-alpine.txt bare-qjs-musl-on-host.txt
+identical
+$ cmp node.txt node-musl-alpine.txt
+identical
+
+$ head -n 1 each dump
+node                       # node v24.19.0 v8 13.6.233.17-node.51
+node-musl-alpine           # node v24.19.0 v8 13.6.233.17-node.51
+bare-v8-glibc              # bare 1.38.0 v8 15.7.112.12
+bare-qjs-glibc             # bare 1.38.0 quickjs 2026-06-04
+bare-qjs-musl-on-alpine    # bare 1.38.0 quickjs 2026-06-04
+
+$ node probes/compare-math.js node-glibc=… node-musl=… bare-v8-glibc=… bare-qjs-glibc=… bare-qjs-musl=…
+node-glibc: # node v24.19.0 v8 13.6.233.17-node.51
+node-musl: # node v24.19.0 v8 13.6.233.17-node.51
+bare-v8-glibc: # bare 1.38.0 v8 15.7.112.12
+bare-qjs-glibc: # bare 1.38.0 quickjs 2026-06-04
+bare-qjs-musl: # bare 1.38.0 quickjs 2026-06-04
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs node-glibc: 15042, 13439, 480; first call 7 (tick 0, particle 7)
+  stdlib vs node-musl: 15042, 13439, 480; first call 7 (tick 0, particle 7)
+  stdlib vs bare-v8-glibc: 31670, 31123, 98220; first call 4 (tick 0, particle 4)
+  stdlib vs bare-qjs-glibc: 31360, 30846, 98217; first call 4 (tick 0, particle 4)
+  stdlib vs bare-qjs-musl: 6813, 5406, 98217; first call 7 (tick 0, particle 7)
+  node-glibc vs node-musl: 0, 0, 0; first none
+  node-glibc vs bare-v8-glibc: 32520, 32426, 98250; first call 4 (tick 0, particle 4)
+  node-glibc vs bare-qjs-glibc: 32202, 32003, 98247; first call 4 (tick 0, particle 4)
+  node-glibc vs bare-qjs-musl: 9313, 9161, 98247; first call 45 (tick 0, particle 45)
+  node-musl vs bare-v8-glibc: 32520, 32426, 98250; first call 4 (tick 0, particle 4)
+  node-musl vs bare-qjs-glibc: 32202, 32003, 98247; first call 4 (tick 0, particle 4)
+  node-musl vs bare-qjs-musl: 9313, 9161, 98247; first call 45 (tick 0, particle 45)
+  bare-v8-glibc vs bare-qjs-glibc: 1360, 1447, 747; first call 365 (tick 3, particle 65)
+  bare-v8-glibc vs bare-qjs-musl: 30225, 30257, 747; first call 4 (tick 0, particle 4)
+  bare-qjs-glibc vs bare-qjs-musl: 30005, 29942, 0; first call 4 (tick 0, particle 4)
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs node-glibc] (15042) and [stdlib vs node-musl] (15042): 15042 in common, identical sets
+  [stdlib vs node-glibc] (15042) and [stdlib vs bare-v8-glibc] (31670): 7096 in common
+  [stdlib vs node-glibc] (15042) and [stdlib vs bare-qjs-glibc] (31360): 7100 in common
+  [stdlib vs node-glibc] (15042) and [stdlib vs bare-qjs-musl] (6813): 6271 in common
+  [stdlib vs node-glibc] (15042) and [node-glibc vs bare-v8-glibc] (32520): 7946 in common
+  [stdlib vs node-glibc] (15042) and [node-glibc vs bare-qjs-glibc] (32202): 7942 in common
+  [stdlib vs node-glibc] (15042) and [node-glibc vs bare-qjs-musl] (9313): 8771 in common
+  [stdlib vs node-glibc] (15042) and [node-musl vs bare-v8-glibc] (32520): 7946 in common
+  [stdlib vs node-glibc] (15042) and [node-musl vs bare-qjs-glibc] (32202): 7942 in common
+  [stdlib vs node-glibc] (15042) and [node-musl vs bare-qjs-musl] (9313): 8771 in common
+  [stdlib vs node-glibc] (15042) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 168 in common
+  [stdlib vs node-glibc] (15042) and [bare-v8-glibc vs bare-qjs-musl] (30225): 5699 in common
+  [stdlib vs node-glibc] (15042) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 5789 in common
+  [stdlib vs node-musl] (15042) and [stdlib vs bare-v8-glibc] (31670): 7096 in common
+  [stdlib vs node-musl] (15042) and [stdlib vs bare-qjs-glibc] (31360): 7100 in common
+  [stdlib vs node-musl] (15042) and [stdlib vs bare-qjs-musl] (6813): 6271 in common
+  [stdlib vs node-musl] (15042) and [node-glibc vs bare-v8-glibc] (32520): 7946 in common
+  [stdlib vs node-musl] (15042) and [node-glibc vs bare-qjs-glibc] (32202): 7942 in common
+  [stdlib vs node-musl] (15042) and [node-glibc vs bare-qjs-musl] (9313): 8771 in common
+  [stdlib vs node-musl] (15042) and [node-musl vs bare-v8-glibc] (32520): 7946 in common
+  [stdlib vs node-musl] (15042) and [node-musl vs bare-qjs-glibc] (32202): 7942 in common
+  [stdlib vs node-musl] (15042) and [node-musl vs bare-qjs-musl] (9313): 8771 in common
+  [stdlib vs node-musl] (15042) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 168 in common
+  [stdlib vs node-musl] (15042) and [bare-v8-glibc vs bare-qjs-musl] (30225): 5699 in common
+  [stdlib vs node-musl] (15042) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 5789 in common
+  [stdlib vs bare-v8-glibc] (31670) and [stdlib vs bare-qjs-glibc] (31360): 30835 in common
+  [stdlib vs bare-v8-glibc] (31670) and [stdlib vs bare-qjs-musl] (6813): 4129 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-glibc vs bare-v8-glibc] (32520): 24574 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-glibc vs bare-qjs-glibc] (32202): 23903 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-glibc vs bare-qjs-musl] (9313): 3557 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-musl vs bare-v8-glibc] (32520): 24574 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-musl vs bare-qjs-glibc] (32202): 23903 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-musl vs bare-qjs-musl] (9313): 3557 in common
+  [stdlib vs bare-v8-glibc] (31670) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 835 in common
+  [stdlib vs bare-v8-glibc] (31670) and [bare-v8-glibc vs bare-qjs-musl] (30225): 27541 in common
+  [stdlib vs bare-v8-glibc] (31670) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 26872 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [stdlib vs bare-qjs-musl] (6813): 4084 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-glibc vs bare-v8-glibc] (32520): 23907 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-glibc vs bare-qjs-glibc] (32202): 24260 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-glibc vs bare-qjs-musl] (9313): 3602 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-musl vs bare-v8-glibc] (32520): 23907 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-musl vs bare-qjs-glibc] (32202): 24260 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-musl vs bare-qjs-musl] (9313): 3602 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 525 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [bare-v8-glibc vs bare-qjs-musl] (30225): 26827 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 27276 in common
+  [stdlib vs bare-qjs-musl] (6813) and [node-glibc vs bare-v8-glibc] (32520): 2732 in common
+  [stdlib vs bare-qjs-musl] (6813) and [node-glibc vs bare-qjs-glibc] (32202): 2773 in common
+  [stdlib vs bare-qjs-musl] (6813) and [node-glibc vs bare-qjs-musl] (9313): 542 in common
+  [stdlib vs bare-qjs-musl] (6813) and [node-musl vs bare-v8-glibc] (32520): 2732 in common
+  [stdlib vs bare-qjs-musl] (6813) and [node-musl vs bare-qjs-glibc] (32202): 2773 in common
+  [stdlib vs bare-qjs-musl] (6813) and [node-musl vs bare-qjs-musl] (9313): 542 in common
+  [stdlib vs bare-qjs-musl] (6813) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 121 in common
+  [stdlib vs bare-qjs-musl] (6813) and [bare-v8-glibc vs bare-qjs-musl] (30225): 2684 in common
+  [stdlib vs bare-qjs-musl] (6813) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 2729 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [node-glibc vs bare-qjs-glibc] (32202): 31681 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [node-glibc vs bare-qjs-musl] (9313): 5804 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [node-musl vs bare-v8-glibc] (32520): 32520 in common, identical sets
+  [node-glibc vs bare-v8-glibc] (32520) and [node-musl vs bare-qjs-glibc] (32202): 31681 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [node-musl vs bare-qjs-musl] (9313): 5804 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 839 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [bare-v8-glibc vs bare-qjs-musl] (30225): 26716 in common
+  [node-glibc vs bare-v8-glibc] (32520) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 25985 in common
+  [node-glibc vs bare-qjs-glibc] (32202) and [node-glibc vs bare-qjs-musl] (9313): 5755 in common
+  [node-glibc vs bare-qjs-glibc] (32202) and [node-musl vs bare-v8-glibc] (32520): 31681 in common
+  [node-glibc vs bare-qjs-glibc] (32202) and [node-musl vs bare-qjs-glibc] (32202): 32202 in common, identical sets
+  [node-glibc vs bare-qjs-glibc] (32202) and [node-musl vs bare-qjs-musl] (9313): 5755 in common
+  [node-glibc vs bare-qjs-glibc] (32202) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 521 in common
+  [node-glibc vs bare-qjs-glibc] (32202) and [bare-v8-glibc vs bare-qjs-musl] (30225): 25936 in common
+  [node-glibc vs bare-qjs-glibc] (32202) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 26447 in common
+  [node-glibc vs bare-qjs-musl] (9313) and [node-musl vs bare-v8-glibc] (32520): 5804 in common
+  [node-glibc vs bare-qjs-musl] (9313) and [node-musl vs bare-qjs-glibc] (32202): 5755 in common
+  [node-glibc vs bare-qjs-musl] (9313) and [node-musl vs bare-qjs-musl] (9313): 9313 in common, identical sets
+  [node-glibc vs bare-qjs-musl] (9313) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 59 in common
+  [node-glibc vs bare-qjs-musl] (9313) and [bare-v8-glibc vs bare-qjs-musl] (30225): 3509 in common
+  [node-glibc vs bare-qjs-musl] (9313) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 3558 in common
+  [node-musl vs bare-v8-glibc] (32520) and [node-musl vs bare-qjs-glibc] (32202): 31681 in common
+  [node-musl vs bare-v8-glibc] (32520) and [node-musl vs bare-qjs-musl] (9313): 5804 in common
+  [node-musl vs bare-v8-glibc] (32520) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 839 in common
+  [node-musl vs bare-v8-glibc] (32520) and [bare-v8-glibc vs bare-qjs-musl] (30225): 26716 in common
+  [node-musl vs bare-v8-glibc] (32520) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 25985 in common
+  [node-musl vs bare-qjs-glibc] (32202) and [node-musl vs bare-qjs-musl] (9313): 5755 in common
+  [node-musl vs bare-qjs-glibc] (32202) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 521 in common
+  [node-musl vs bare-qjs-glibc] (32202) and [bare-v8-glibc vs bare-qjs-musl] (30225): 25936 in common
+  [node-musl vs bare-qjs-glibc] (32202) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 26447 in common
+  [node-musl vs bare-qjs-musl] (9313) and [bare-v8-glibc vs bare-qjs-glibc] (1360): 59 in common
+  [node-musl vs bare-qjs-musl] (9313) and [bare-v8-glibc vs bare-qjs-musl] (30225): 3509 in common
+  [node-musl vs bare-qjs-musl] (9313) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 3558 in common
+  [bare-v8-glibc vs bare-qjs-glibc] (1360) and [bare-v8-glibc vs bare-qjs-musl] (30225): 790 in common
+  [bare-v8-glibc vs bare-qjs-glibc] (1360) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 570 in common
+  [bare-v8-glibc vs bare-qjs-musl] (30225) and [bare-qjs-glibc vs bare-qjs-musl] (30005): 29435 in common
+
+$ node probes/fingerprint-math.js <each dump> <label>
+{"label":"node-glibc","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"211cd70589492227c092f6719ff247d22be40842b60687f16e09f8083d1496dd","beSha256":"7e167e6634758a83d5571606fe69d53566640d421183bf7bc949a45f7385a491","vsStdlib":15042,"diffSetSha256":"f2e55a9dccc7cd185e10a78e7fbf4ec774b24c30c1c006e4ab81b7509be959c4","firstDiff":7},"cos":{"sha256":"42d2b8f80a3b9c0b6b991a1af2fff568e331e4f642ffcfa141ed0fb1ffc0469b","beSha256":"76b89c4279ad2450738d26896a4428f5548fbf4422ddfc145dab1306e44232d9","vsStdlib":13439,"diffSetSha256":"1b26b77f101af0c78548351e663b349a1913a1e93f6adf79fb257882634c757d","firstDiff":45},"exp":{"sha256":"3c805fc34380186d1cf6fcfa1c58efce13e50c999a1fae83776bc4fe7ad499a1","beSha256":"c54e89542863d90fea93525732e9017ff6cececca993aa010573f4ab66c3dee9","vsStdlib":480,"diffSetSha256":"7bc8924a718786e855a0ac8f88a08d4eba2924e80a6fb99a4ada9d4bb88e5040","firstDiff":1175}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"node-musl","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"211cd70589492227c092f6719ff247d22be40842b60687f16e09f8083d1496dd","beSha256":"7e167e6634758a83d5571606fe69d53566640d421183bf7bc949a45f7385a491","vsStdlib":15042,"diffSetSha256":"f2e55a9dccc7cd185e10a78e7fbf4ec774b24c30c1c006e4ab81b7509be959c4","firstDiff":7},"cos":{"sha256":"42d2b8f80a3b9c0b6b991a1af2fff568e331e4f642ffcfa141ed0fb1ffc0469b","beSha256":"76b89c4279ad2450738d26896a4428f5548fbf4422ddfc145dab1306e44232d9","vsStdlib":13439,"diffSetSha256":"1b26b77f101af0c78548351e663b349a1913a1e93f6adf79fb257882634c757d","firstDiff":45},"exp":{"sha256":"3c805fc34380186d1cf6fcfa1c58efce13e50c999a1fae83776bc4fe7ad499a1","beSha256":"c54e89542863d90fea93525732e9017ff6cececca993aa010573f4ab66c3dee9","vsStdlib":480,"diffSetSha256":"7bc8924a718786e855a0ac8f88a08d4eba2924e80a6fb99a4ada9d4bb88e5040","firstDiff":1175}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-v8-glibc","header":"# bare 1.38.0 v8 15.7.112.12","functions":{"sin":{"sha256":"612bd93bfcc1537eacbdeb971ca9c819fa2350922fef5d61a9de21671502d20f","beSha256":"38d1e2cfe3bb205938942b348d3817d77bc181f38acacb896e17f5ab8c0d2afc","vsStdlib":31670,"diffSetSha256":"6020944a47f5d2a595bad27f7eeaee09f3299a1e86d2c52e2ab0a47650187011","firstDiff":4},"cos":{"sha256":"7411013589043b4c4fd59db0f435c80ad2f1a7be90ae13d21aa97454001aa1af","beSha256":"a947df484844c49b7eb7391ea14da1ca84f8648eeea7b84b6193e81281ca7472","vsStdlib":31123,"diffSetSha256":"42e1b5d3e879c0eed61a8c8d86e78d0323fc4f5d146837a3a7128c497a02170d","firstDiff":18},"exp":{"sha256":"bbcee1549621e37b482c6bf9e89aa4b925105d7ec1c2be8918232e3606fae945","beSha256":"95e5405d041ab868a28cba336714aa21153edc5c8d88c4743f9b8ef2a8276f7c","vsStdlib":98220,"diffSetSha256":"e49403db70ee2bd6d9df4ed801a1254707ee8059ef9486ebaedbedae93a336b8","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-qjs-glibc","header":"# bare 1.38.0 quickjs 2026-06-04","functions":{"sin":{"sha256":"c1cdc9b99a263d935fa93b9c4cb849b3890945ee2c43aa0e7b571f8b7d00a078","beSha256":"0f638ff3946ed28b9ddd585480cc43f72504eafdf0c223f423cafa4fd65d029a","vsStdlib":31360,"diffSetSha256":"3767c3e3c7048b5d7a44b3c1dbf0c3d91ada4b416eefc5cb2458b4085f4846e0","firstDiff":4},"cos":{"sha256":"6ef387cc4e3f95eb5106f4fbd6f1a30d7e83e6e35f7681555223fccf6e02633f","beSha256":"63d9ec6b37ea885c7852b7d74bce39fb1167d008fb6c82454f0868b05b655e5a","vsStdlib":30846,"diffSetSha256":"e8aaf655393cca880302a6d9efd5d076f6cce130aca337dde28d19fa724281df","firstDiff":18},"exp":{"sha256":"86ee79138855f260aea0f6f825959ef97ba9391dd60f421c76891a801f0f0267","beSha256":"053236e63f63f9637a9f642fe4d235efd4539661dd0037f065017692ad7bb2a0","vsStdlib":98217,"diffSetSha256":"46447b8d6ae01bd13caa10859b356ee2ea027751327a27c91ccc74941a7d763c","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-qjs-musl","header":"# bare 1.38.0 quickjs 2026-06-04","functions":{"sin":{"sha256":"6b34edba1925a4d22829be4758e7fd0fba612b5202e046f69435e08538bf2ccd","beSha256":"4dcc2e4d6d6e6e627201a320f25455cf477f6c098a19897d581dcf5119a15d97","vsStdlib":6813,"diffSetSha256":"920fc6ac207894ba4ebeca7ab742aaf2b1faee2ac89403a1b0fe0ac8c3fd6cc9","firstDiff":7},"cos":{"sha256":"2eb1dd1a6e8cbbf95ee90c47b536ce2c43187a6dfe5a3280bfc9f397ef5bb795","beSha256":"ec0474abbbfb4f70ba5c8d1824d95a28260f9593e93c60bea0b7296be3e4976d","vsStdlib":5406,"diffSetSha256":"76460734b9f591a00cdc4cc46298aea0346dce67e4240565335f36a49d6659a5","firstDiff":164},"exp":{"sha256":"86ee79138855f260aea0f6f825959ef97ba9391dd60f421c76891a801f0f0267","beSha256":"053236e63f63f9637a9f642fe4d235efd4539661dd0037f065017692ad7bb2a0","vsStdlib":98217,"diffSetSha256":"46447b8d6ae01bd13caa10859b356ee2ea027751327a27c91ccc74941a7d763c","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}

@@ -1,0 +1,109 @@
+# host: "Ubuntu 24.04.5 LTS" x86_64, ldd (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39
+$ cmp bare-qjs-musl-on-alpine.txt bare-qjs-musl-on-host.txt
+identical
+$ cmp node.txt node-musl-alpine.txt
+identical
+
+$ node probes/compare-math.js node-glibc=… node-musl=… bare-v8-glibc=… bare-qjs-glibc=… bare-qjs-musl=…
+node-glibc: # node v24.19.0 v8 13.6.233.17-node.51
+node-musl: # node v24.19.0 v8 13.6.233.17-node.51
+bare-v8-glibc: # bare 1.36.0 v8 14.8.178.31
+bare-qjs-glibc: # bare 1.36.0 quickjs 2026-06-04
+bare-qjs-musl: # bare 1.36.0 quickjs 2026-06-04
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs node-glibc: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  stdlib vs node-musl: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  stdlib vs bare-v8-glibc: 31430, 30870, 0; first call 4 (tick 0, particle 4)
+  stdlib vs bare-qjs-glibc: 31360, 30846, 98217; first call 4 (tick 0, particle 4)
+  stdlib vs bare-qjs-musl: 0, 0, 97524; first none
+  node-glibc vs node-musl: 0, 0, 0; first none
+  node-glibc vs bare-v8-glibc: 33556, 32913, 0; first call 4 (tick 0, particle 4)
+  node-glibc vs bare-qjs-glibc: 33492, 32895, 98217; first call 4 (tick 0, particle 4)
+  node-glibc vs bare-qjs-musl: 9330, 9097, 97524; first call 45 (tick 0, particle 45)
+  node-musl vs bare-v8-glibc: 33556, 32913, 0; first call 4 (tick 0, particle 4)
+  node-musl vs bare-qjs-glibc: 33492, 32895, 98217; first call 4 (tick 0, particle 4)
+  node-musl vs bare-qjs-musl: 9330, 9097, 97524; first call 45 (tick 0, particle 45)
+  bare-v8-glibc vs bare-qjs-glibc: 672, 690, 98217; first call 1625 (tick 16, particle 25)
+  bare-v8-glibc vs bare-qjs-musl: 31430, 30870, 97524; first call 4 (tick 0, particle 4)
+  bare-qjs-glibc vs bare-qjs-musl: 31360, 30846, 697; first call 4 (tick 0, particle 4)
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs node-glibc] (9330) and [stdlib vs node-musl] (9330): 9330 in common, identical sets
+  [stdlib vs node-glibc] (9330) and [stdlib vs bare-v8-glibc] (31430): 3602 in common
+  [stdlib vs node-glibc] (9330) and [stdlib vs bare-qjs-glibc] (31360): 3599 in common
+  [stdlib vs node-glibc] (9330) and [node-glibc vs bare-v8-glibc] (33556): 5728 in common
+  [stdlib vs node-glibc] (9330) and [node-glibc vs bare-qjs-glibc] (33492): 5731 in common
+  [stdlib vs node-glibc] (9330) and [node-glibc vs bare-qjs-musl] (9330): 9330 in common, identical sets
+  [stdlib vs node-glibc] (9330) and [node-musl vs bare-v8-glibc] (33556): 5728 in common
+  [stdlib vs node-glibc] (9330) and [node-musl vs bare-qjs-glibc] (33492): 5731 in common
+  [stdlib vs node-glibc] (9330) and [node-musl vs bare-qjs-musl] (9330): 9330 in common, identical sets
+  [stdlib vs node-glibc] (9330) and [bare-v8-glibc vs bare-qjs-glibc] (672): 27 in common
+  [stdlib vs node-glibc] (9330) and [bare-v8-glibc vs bare-qjs-musl] (31430): 3602 in common
+  [stdlib vs node-glibc] (9330) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 3599 in common
+  [stdlib vs node-musl] (9330) and [stdlib vs bare-v8-glibc] (31430): 3602 in common
+  [stdlib vs node-musl] (9330) and [stdlib vs bare-qjs-glibc] (31360): 3599 in common
+  [stdlib vs node-musl] (9330) and [node-glibc vs bare-v8-glibc] (33556): 5728 in common
+  [stdlib vs node-musl] (9330) and [node-glibc vs bare-qjs-glibc] (33492): 5731 in common
+  [stdlib vs node-musl] (9330) and [node-glibc vs bare-qjs-musl] (9330): 9330 in common, identical sets
+  [stdlib vs node-musl] (9330) and [node-musl vs bare-v8-glibc] (33556): 5728 in common
+  [stdlib vs node-musl] (9330) and [node-musl vs bare-qjs-glibc] (33492): 5731 in common
+  [stdlib vs node-musl] (9330) and [node-musl vs bare-qjs-musl] (9330): 9330 in common, identical sets
+  [stdlib vs node-musl] (9330) and [bare-v8-glibc vs bare-qjs-glibc] (672): 27 in common
+  [stdlib vs node-musl] (9330) and [bare-v8-glibc vs bare-qjs-musl] (31430): 3602 in common
+  [stdlib vs node-musl] (9330) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 3599 in common
+  [stdlib vs bare-v8-glibc] (31430) and [stdlib vs bare-qjs-glibc] (31360): 31059 in common
+  [stdlib vs bare-v8-glibc] (31430) and [node-glibc vs bare-v8-glibc] (33556): 27828 in common
+  [stdlib vs bare-v8-glibc] (31430) and [node-glibc vs bare-qjs-glibc] (33492): 27487 in common
+  [stdlib vs bare-v8-glibc] (31430) and [node-glibc vs bare-qjs-musl] (9330): 3602 in common
+  [stdlib vs bare-v8-glibc] (31430) and [node-musl vs bare-v8-glibc] (33556): 27828 in common
+  [stdlib vs bare-v8-glibc] (31430) and [node-musl vs bare-qjs-glibc] (33492): 27487 in common
+  [stdlib vs bare-v8-glibc] (31430) and [node-musl vs bare-qjs-musl] (9330): 3602 in common
+  [stdlib vs bare-v8-glibc] (31430) and [bare-v8-glibc vs bare-qjs-glibc] (672): 371 in common
+  [stdlib vs bare-v8-glibc] (31430) and [bare-v8-glibc vs bare-qjs-musl] (31430): 31430 in common, identical sets
+  [stdlib vs bare-v8-glibc] (31430) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 31059 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-glibc vs bare-v8-glibc] (33556): 27484 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-glibc vs bare-qjs-glibc] (33492): 27761 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-glibc vs bare-qjs-musl] (9330): 3599 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-musl vs bare-v8-glibc] (33556): 27484 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-musl vs bare-qjs-glibc] (33492): 27761 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [node-musl vs bare-qjs-musl] (9330): 3599 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [bare-v8-glibc vs bare-qjs-glibc] (672): 301 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [bare-v8-glibc vs bare-qjs-musl] (31430): 31059 in common
+  [stdlib vs bare-qjs-glibc] (31360) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 31360 in common, identical sets
+  [node-glibc vs bare-v8-glibc] (33556) and [node-glibc vs bare-qjs-glibc] (33492): 33188 in common
+  [node-glibc vs bare-v8-glibc] (33556) and [node-glibc vs bare-qjs-musl] (9330): 5728 in common
+  [node-glibc vs bare-v8-glibc] (33556) and [node-musl vs bare-v8-glibc] (33556): 33556 in common, identical sets
+  [node-glibc vs bare-v8-glibc] (33556) and [node-musl vs bare-qjs-glibc] (33492): 33188 in common
+  [node-glibc vs bare-v8-glibc] (33556) and [node-musl vs bare-qjs-musl] (9330): 5728 in common
+  [node-glibc vs bare-v8-glibc] (33556) and [bare-v8-glibc vs bare-qjs-glibc] (672): 368 in common
+  [node-glibc vs bare-v8-glibc] (33556) and [bare-v8-glibc vs bare-qjs-musl] (31430): 27828 in common
+  [node-glibc vs bare-v8-glibc] (33556) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 27484 in common
+  [node-glibc vs bare-qjs-glibc] (33492) and [node-glibc vs bare-qjs-musl] (9330): 5731 in common
+  [node-glibc vs bare-qjs-glibc] (33492) and [node-musl vs bare-v8-glibc] (33556): 33188 in common
+  [node-glibc vs bare-qjs-glibc] (33492) and [node-musl vs bare-qjs-glibc] (33492): 33492 in common, identical sets
+  [node-glibc vs bare-qjs-glibc] (33492) and [node-musl vs bare-qjs-musl] (9330): 5731 in common
+  [node-glibc vs bare-qjs-glibc] (33492) and [bare-v8-glibc vs bare-qjs-glibc] (672): 304 in common
+  [node-glibc vs bare-qjs-glibc] (33492) and [bare-v8-glibc vs bare-qjs-musl] (31430): 27487 in common
+  [node-glibc vs bare-qjs-glibc] (33492) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 27761 in common
+  [node-glibc vs bare-qjs-musl] (9330) and [node-musl vs bare-v8-glibc] (33556): 5728 in common
+  [node-glibc vs bare-qjs-musl] (9330) and [node-musl vs bare-qjs-glibc] (33492): 5731 in common
+  [node-glibc vs bare-qjs-musl] (9330) and [node-musl vs bare-qjs-musl] (9330): 9330 in common, identical sets
+  [node-glibc vs bare-qjs-musl] (9330) and [bare-v8-glibc vs bare-qjs-glibc] (672): 27 in common
+  [node-glibc vs bare-qjs-musl] (9330) and [bare-v8-glibc vs bare-qjs-musl] (31430): 3602 in common
+  [node-glibc vs bare-qjs-musl] (9330) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 3599 in common
+  [node-musl vs bare-v8-glibc] (33556) and [node-musl vs bare-qjs-glibc] (33492): 33188 in common
+  [node-musl vs bare-v8-glibc] (33556) and [node-musl vs bare-qjs-musl] (9330): 5728 in common
+  [node-musl vs bare-v8-glibc] (33556) and [bare-v8-glibc vs bare-qjs-glibc] (672): 368 in common
+  [node-musl vs bare-v8-glibc] (33556) and [bare-v8-glibc vs bare-qjs-musl] (31430): 27828 in common
+  [node-musl vs bare-v8-glibc] (33556) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 27484 in common
+  [node-musl vs bare-qjs-glibc] (33492) and [node-musl vs bare-qjs-musl] (9330): 5731 in common
+  [node-musl vs bare-qjs-glibc] (33492) and [bare-v8-glibc vs bare-qjs-glibc] (672): 304 in common
+  [node-musl vs bare-qjs-glibc] (33492) and [bare-v8-glibc vs bare-qjs-musl] (31430): 27487 in common
+  [node-musl vs bare-qjs-glibc] (33492) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 27761 in common
+  [node-musl vs bare-qjs-musl] (9330) and [bare-v8-glibc vs bare-qjs-glibc] (672): 27 in common
+  [node-musl vs bare-qjs-musl] (9330) and [bare-v8-glibc vs bare-qjs-musl] (31430): 3602 in common
+  [node-musl vs bare-qjs-musl] (9330) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 3599 in common
+  [bare-v8-glibc vs bare-qjs-glibc] (672) and [bare-v8-glibc vs bare-qjs-musl] (31430): 371 in common
+  [bare-v8-glibc vs bare-qjs-glibc] (672) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 301 in common
+  [bare-v8-glibc vs bare-qjs-musl] (31430) and [bare-qjs-glibc vs bare-qjs-musl] (31360): 31059 in common

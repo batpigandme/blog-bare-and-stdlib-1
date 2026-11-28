@@ -1,0 +1,54 @@
+# 2026-11-24T18:29:07Z
+# reference: runs/math-fingerprints-linux-x64-bare-v1.38.0-20261124.jsonl
+# --- machine fingerprint
+# uname -srm: Darwin 25.6.0 arm64
+# macOS: 26.7.3 (build 25G342)
+# cpu: Apple M1 Pro
+# rosetta (sysctl.proc_translated, 1 = translated): 0
+# node v24.19.0 (darwin-arm64), v8 13.6.233.17-node.51, npm 11.17.0
+# node baseline: v24.19.0 (matches)
+# bare v1.38.0, Bare.versions {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}, Bare.Addon.host darwin-arm64
+# bare: lockfile 1.38.0 sha512-fIgn6qCcuqYBO060lktG05IEvrESHA3gaeFfhuzxUnuPPOos3nqAoEbMDfDKSbx8ROXXQpb0sldfofVPodpw+A==; installed 1.38.0
+# bare-runtime: lockfile 1.38.0 sha512-Hat5QDcbNIBKHqAW6fuOimus/3g2JkF/gtsTp3hYZ+MhfOwa9Nq4bB4dDqysu18tOmCR35CyUMqfHtBZrgBvcQ==; installed 1.38.0
+# bare-runtime-darwin-arm64: lockfile 1.38.0 sha512-WI4GAvPAqHzQgCpLv2vTDhTeajqg1ya1Bux6KggRCs3+iVeVgzwXzMDOeQFNv3VNaQYM7yXhudToOtPDED288Q==; installed 1.38.0
+# runtime binary sha256: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5
+
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+$ bare bare/run.js stdlib
+stdlib bare 1.38.0 v8 15.7.112.12 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=4e0b3580a1725a9caacf9ee54e98fd74ff128c71074075c80ca619d63338db3a
+$ bare bare/run.js control
+control bare 1.38.0 v8 15.7.112.12 darwin-arm64 seed=1234 ticks=10000 hasher=bare-crypto sha256=fb6727b4432d8a98bef810d8f45866eb0b28c0c9ef9a6d4d557d41431d74c552
+
+$ node probes/dump-math-stdout.js; bare probes/dump-math-stdout.js; node probes/fingerprint-math.js …
+{"label":"node-darwin-arm64","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"211cd70589492227c092f6719ff247d22be40842b60687f16e09f8083d1496dd","beSha256":"7e167e6634758a83d5571606fe69d53566640d421183bf7bc949a45f7385a491","vsStdlib":15042,"diffSetSha256":"f2e55a9dccc7cd185e10a78e7fbf4ec774b24c30c1c006e4ab81b7509be959c4","firstDiff":7},"cos":{"sha256":"42d2b8f80a3b9c0b6b991a1af2fff568e331e4f642ffcfa141ed0fb1ffc0469b","beSha256":"76b89c4279ad2450738d26896a4428f5548fbf4422ddfc145dab1306e44232d9","vsStdlib":13439,"diffSetSha256":"1b26b77f101af0c78548351e663b349a1913a1e93f6adf79fb257882634c757d","firstDiff":45},"exp":{"sha256":"3c805fc34380186d1cf6fcfa1c58efce13e50c999a1fae83776bc4fe7ad499a1","beSha256":"c54e89542863d90fea93525732e9017ff6cececca993aa010573f4ab66c3dee9","vsStdlib":480,"diffSetSha256":"7bc8924a718786e855a0ac8f88a08d4eba2924e80a6fb99a4ada9d4bb88e5040","firstDiff":1175}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-v8-darwin-arm64","header":"# bare 1.38.0 v8 15.7.112.12","functions":{"sin":{"sha256":"612bd93bfcc1537eacbdeb971ca9c819fa2350922fef5d61a9de21671502d20f","beSha256":"38d1e2cfe3bb205938942b348d3817d77bc181f38acacb896e17f5ab8c0d2afc","vsStdlib":31670,"diffSetSha256":"6020944a47f5d2a595bad27f7eeaee09f3299a1e86d2c52e2ab0a47650187011","firstDiff":4},"cos":{"sha256":"7411013589043b4c4fd59db0f435c80ad2f1a7be90ae13d21aa97454001aa1af","beSha256":"a947df484844c49b7eb7391ea14da1ca84f8648eeea7b84b6193e81281ca7472","vsStdlib":31123,"diffSetSha256":"42e1b5d3e879c0eed61a8c8d86e78d0323fc4f5d146837a3a7128c497a02170d","firstDiff":18},"exp":{"sha256":"bbcee1549621e37b482c6bf9e89aa4b925105d7ec1c2be8918232e3606fae945","beSha256":"95e5405d041ab868a28cba336714aa21153edc5c8d88c4743f9b8ef2a8276f7c","vsStdlib":98220,"diffSetSha256":"e49403db70ee2bd6d9df4ed801a1254707ee8059ef9486ebaedbedae93a336b8","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+
+stdlib on this machine matches the linux-x64 reference: true
+
+node-darwin-arm64  (node v24.19.0 v8 13.6.233.17-node.51)
+  sin: differs from stdlib on 15042; bit-identical to NONE of the linux-x64 runs
+  cos: differs from stdlib on 13439; bit-identical to NONE of the linux-x64 runs
+  exp: differs from stdlib on 480; bit-identical to NONE of the linux-x64 runs; no bit-level reference for exp in bare-v8-glibc (98220 there), bare-qjs-glibc (98217 there)
+
+bare-v8-darwin-arm64  (bare 1.38.0 v8 15.7.112.12)
+  sin: differs from stdlib on 31670; bit-identical to bare-v8-glibc
+  cos: differs from stdlib on 31123; bit-identical to bare-v8-glibc
+  exp: differs from stdlib on 98220; bit-identical to NONE of the linux-x64 runs; no bit-level reference for exp in bare-v8-glibc (98220 there), bare-qjs-glibc (98217 there)
+
+--- how to read this
+DIFFERENT HOST: the reference is linux-x64 and this host is darwin-arm64.
+  CONFOUNDED: both the operating system and the architecture differ. A match survives both, which is stronger
+  than an OS-only test; a mismatch cannot be attributed to either. To separate them, run this
+  on an arm64 Linux machine, or under Rosetta (x86_64) on this Mac.
+SINGLE SAMPLE: no earlier transcript for darwin-arm64 in this configuration in runs/. One run cannot
+  tell a real difference from a flaky one. Run the script again before treating any result above as settled.
+OTHER CONFIGURATIONS on this host, compared as arms, not repeats (they say nothing about stability):
+  cross-platform-darwin-arm64-20261027T120217Z.txt: differs in node (there: v26.12.1 (darwin-arm64), v8 14.6.202.34-node.40; here: v24.19.0 (darwin-arm64), v8 13.6.233.17-node.51), bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: dcec10f70f4c6865c98c67e660fd05833a1a8cc355772c784b089f5647e8f307; here: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.
+  cross-platform-darwin-arm64-20261027T120236Z.txt: differs in node (there: v26.12.1 (darwin-arm64), v8 14.6.202.34-node.40; here: v24.19.0 (darwin-arm64), v8 13.6.233.17-node.51), bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: dcec10f70f4c6865c98c67e660fd05833a1a8cc355772c784b089f5647e8f307; here: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.
+  cross-platform-darwin-arm64-20261027T120347Z.txt: differs in bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: dcec10f70f4c6865c98c67e660fd05833a1a8cc355772c784b089f5647e8f307; here: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.
+  cross-platform-darwin-arm64-20261027T120406Z.txt: differs in bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: dcec10f70f4c6865c98c67e660fd05833a1a8cc355772c784b089f5647e8f307; here: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.
+  cross-platform-darwin-arm64-20261027T121102Z.txt: differs in node (there: v26.12.1 (darwin-arm64), v8 14.6.202.34-node.40; here: v24.19.0 (darwin-arm64), v8 13.6.233.17-node.51), bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: dcec10f70f4c6865c98c67e660fd05833a1a8cc355772c784b089f5647e8f307; here: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.
+  cross-platform-darwin-arm64-20261027T121114Z.txt: differs in bare (there: {"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}; here: {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}), binary (there: dcec10f70f4c6865c98c67e660fd05833a1a8cc355772c784b089f5647e8f307; here: d997df113da5e9c7f2ea2d2d33bff1bdd89e0e9adc10d83b0e8b006c19890dc5), os (there: macOS: 26.6.2 (build 25G83); here: macOS: 26.7.3 (build 25G342)); Math.* results DIFFER from this run's.

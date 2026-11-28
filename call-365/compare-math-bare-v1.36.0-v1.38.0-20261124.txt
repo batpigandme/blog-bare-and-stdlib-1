@@ -1,0 +1,100 @@
+
+$ npm pack --silent --pack-destination /tmp/bare-p2p-math-versions/old bare-runtime-linux-x64@1.36.0
+bare-runtime-linux-x64-1.36.0.tgz
+[exit 0]
+
+$ tar -xzf /tmp/bare-p2p-math-versions/old/bare-runtime-linux-x64-1.36.0.tgz -C /tmp/bare-p2p-math-versions/old
+[exit 0]
+
+$ chmod +x /tmp/bare-p2p-math-versions/old/package/bin/bare
+[exit 0]
+
+$ /tmp/bare-p2p-math-versions/old/package/bin/bare -p JSON.stringify(Bare.versions)
+{"bare":"1.36.0","uv":"1.53.0","v8":"14.8.178.31"}
+[exit 0]
+
+$ node bare/node_modules/bare/bin/bare -p JSON.stringify(Bare.versions)
+{"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"}
+[exit 0]
+
+$ node probes/dump-math-stdout.js > node.txt (and likewise for each runtime)
+
+$ head -n 1 /tmp/bare-p2p-math-versions/bare-qjs-new.txt /tmp/bare-p2p-math-versions/bare-v8-1.36.0.txt /tmp/bare-p2p-math-versions/bare-v8-new.txt /tmp/bare-p2p-math-versions/node.txt
+==> /tmp/bare-p2p-math-versions/bare-qjs-new.txt <==
+# bare 1.38.0 quickjs 2026-06-04
+
+==> /tmp/bare-p2p-math-versions/bare-v8-1.36.0.txt <==
+# bare 1.36.0 v8 14.8.178.31
+
+==> /tmp/bare-p2p-math-versions/bare-v8-new.txt <==
+# bare 1.38.0 v8 15.7.112.12
+
+==> /tmp/bare-p2p-math-versions/node.txt <==
+# node v24.19.0 v8 13.6.233.17-node.51
+[exit 0]
+
+$ node probes/compare-math.js node=/tmp/bare-p2p-math-versions/node.txt bare-v8-1.36.0=/tmp/bare-p2p-math-versions/bare-v8-1.36.0.txt bare-v8-new=/tmp/bare-p2p-math-versions/bare-v8-new.txt bare-qjs-new=/tmp/bare-p2p-math-versions/bare-qjs-new.txt
+node: # node v24.19.0 v8 13.6.233.17-node.51
+bare-v8-1.36.0: # bare 1.36.0 v8 14.8.178.31
+bare-v8-new: # bare 1.38.0 v8 15.7.112.12
+bare-qjs-new: # bare 1.38.0 quickjs 2026-06-04
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs node: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  stdlib vs bare-v8-1.36.0: 31430, 30870, 0; first call 4 (tick 0, particle 4)
+  stdlib vs bare-v8-new: 31670, 31123, 98220; first call 4 (tick 0, particle 4)
+  stdlib vs bare-qjs-new: 31360, 30846, 98217; first call 4 (tick 0, particle 4)
+  node vs bare-v8-1.36.0: 33556, 32913, 0; first call 4 (tick 0, particle 4)
+  node vs bare-v8-new: 33896, 33276, 98220; first call 4 (tick 0, particle 4)
+  node vs bare-qjs-new: 33492, 32895, 98217; first call 4 (tick 0, particle 4)
+  bare-v8-1.36.0 vs bare-v8-new: 1420, 1535, 98220; first call 365 (tick 3, particle 65)
+  bare-v8-1.36.0 vs bare-qjs-new: 672, 690, 98217; first call 1625 (tick 16, particle 25)
+  bare-v8-new vs bare-qjs-new: 1360, 1447, 747; first call 365 (tick 3, particle 65)
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs node] (9330) and [stdlib vs bare-v8-1.36.0] (31430): 3602 in common
+  [stdlib vs node] (9330) and [stdlib vs bare-v8-new] (31670): 3552 in common
+  [stdlib vs node] (9330) and [stdlib vs bare-qjs-new] (31360): 3599 in common
+  [stdlib vs node] (9330) and [node vs bare-v8-1.36.0] (33556): 5728 in common
+  [stdlib vs node] (9330) and [node vs bare-v8-new] (33896): 5778 in common
+  [stdlib vs node] (9330) and [node vs bare-qjs-new] (33492): 5731 in common
+  [stdlib vs node] (9330) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 58 in common
+  [stdlib vs node] (9330) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 27 in common
+  [stdlib vs node] (9330) and [bare-v8-new vs bare-qjs-new] (1360): 55 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [stdlib vs bare-v8-new] (31670): 30840 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [stdlib vs bare-qjs-new] (31360): 31059 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [node vs bare-v8-1.36.0] (33556): 27828 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [node vs bare-v8-new] (33896): 27346 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [node vs bare-qjs-new] (33492): 27487 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 590 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 371 in common
+  [stdlib vs bare-v8-1.36.0] (31430) and [bare-v8-new vs bare-qjs-new] (1360): 607 in common
+  [stdlib vs bare-v8-new] (31670) and [stdlib vs bare-qjs-new] (31360): 30835 in common
+  [stdlib vs bare-v8-new] (31670) and [node vs bare-v8-1.36.0] (33556): 27296 in common
+  [stdlib vs bare-v8-new] (31670) and [node vs bare-v8-new] (33896): 28118 in common
+  [stdlib vs bare-v8-new] (31670) and [node vs bare-qjs-new] (33492): 27291 in common
+  [stdlib vs bare-v8-new] (31670) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 830 in common
+  [stdlib vs bare-v8-new] (31670) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 383 in common
+  [stdlib vs bare-v8-new] (31670) and [bare-v8-new vs bare-qjs-new] (1360): 835 in common
+  [stdlib vs bare-qjs-new] (31360) and [node vs bare-v8-1.36.0] (33556): 27484 in common
+  [stdlib vs bare-qjs-new] (31360) and [node vs bare-v8-new] (33896): 27338 in common
+  [stdlib vs bare-qjs-new] (31360) and [node vs bare-qjs-new] (33492): 27761 in common
+  [stdlib vs bare-qjs-new] (31360) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 602 in common
+  [stdlib vs bare-qjs-new] (31360) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 301 in common
+  [stdlib vs bare-qjs-new] (31360) and [bare-v8-new vs bare-qjs-new] (1360): 525 in common
+  [node vs bare-v8-1.36.0] (33556) and [node vs bare-v8-new] (33896): 33016 in common
+  [node vs bare-v8-1.36.0] (33556) and [node vs bare-qjs-new] (33492): 33188 in common
+  [node vs bare-v8-1.36.0] (33556) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 540 in common
+  [node vs bare-v8-1.36.0] (33556) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 368 in common
+  [node vs bare-v8-1.36.0] (33556) and [bare-v8-new vs bare-qjs-new] (1360): 584 in common
+  [node vs bare-v8-new] (33896) and [node vs bare-qjs-new] (33492): 33014 in common
+  [node vs bare-v8-new] (33896) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 880 in common
+  [node vs bare-v8-new] (33896) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 410 in common
+  [node vs bare-v8-new] (33896) and [bare-v8-new vs bare-qjs-new] (1360): 882 in common
+  [node vs bare-qjs-new] (33492) and [bare-v8-1.36.0 vs bare-v8-new] (1420): 582 in common
+  [node vs bare-qjs-new] (33492) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 304 in common
+  [node vs bare-qjs-new] (33492) and [bare-v8-new vs bare-qjs-new] (1360): 478 in common
+  [bare-v8-1.36.0 vs bare-v8-new] (1420) and [bare-v8-1.36.0 vs bare-qjs-new] (672): 366 in common
+  [bare-v8-1.36.0 vs bare-v8-new] (1420) and [bare-v8-new vs bare-qjs-new] (1360): 1054 in common
+  [bare-v8-1.36.0 vs bare-qjs-new] (672) and [bare-v8-new vs bare-qjs-new] (1360): 306 in common
+[exit 0]

@@ -1,0 +1,47 @@
+# glibc host: "Debian GNU/Linux 12 (bookworm)" x86_64, ldd (Debian GLIBC 2.36-9+deb12u14) 2.36
+# {"bare":"1.38.0","uv":"1.53.0","v8":"15.7.112.12"} (npm);  (QuickJS, built in the image)
+# FAILED: .build/bare/build-qjs/bin/bare probes/dump-math-stdout.js exited 139 ()
+# FAILED: /bare-musl probes/dump-math-stdout.js exited 139 ()
+# compared on: Darwin 25.6.0 arm64 (the Docker host; the dumps above were made in the containers)
+# musl QuickJS Bare: /Users/maraaverick/stdlib-notes--bare-1380/js-notes/bare-p2p-reproducibility/.build/musl-x64-on-arm64/bare/build-qjs-musl/bin/bare
+$ cmp bare-qjs-musl-on-alpine.txt bare-qjs-musl-on-host.txt
+not compared: a dump is missing or incomplete
+$ cmp node.txt node-musl-alpine.txt
+identical
+
+$ head -n 1 each dump
+node                       # node v24.19.0 v8 13.6.233.17-node.51
+node-musl-alpine           # node v24.19.0 v8 13.6.233.17-node.51
+bare-v8-glibc              # bare 1.38.0 v8 15.7.112.12
+bare-qjs-glibc             LEFT OUT: missing or incomplete (0 lines)
+bare-qjs-musl-on-alpine    LEFT OUT: missing or incomplete (0 lines)
+
+$ node probes/compare-math.js node-glibc=node.txt node-musl=node-musl-alpine.txt bare-v8-glibc=bare-v8-glibc.txt
+node-glibc: # node v24.19.0 v8 13.6.233.17-node.51
+node-musl: # node v24.19.0 v8 13.6.233.17-node.51
+bare-v8-glibc: # bare 1.38.0 v8 15.7.112.12
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs node-glibc: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  stdlib vs node-musl: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  stdlib vs bare-v8-glibc: 31670, 31123, 98220; first call 4 (tick 0, particle 4)
+  node-glibc vs node-musl: 0, 0, 0; first none
+  node-glibc vs bare-v8-glibc: 33896, 33276, 98220; first call 4 (tick 0, particle 4)
+  node-musl vs bare-v8-glibc: 33896, 33276, 98220; first call 4 (tick 0, particle 4)
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs node-glibc] (9330) and [stdlib vs node-musl] (9330): 9330 in common, identical sets
+  [stdlib vs node-glibc] (9330) and [stdlib vs bare-v8-glibc] (31670): 3552 in common
+  [stdlib vs node-glibc] (9330) and [node-glibc vs bare-v8-glibc] (33896): 5778 in common
+  [stdlib vs node-glibc] (9330) and [node-musl vs bare-v8-glibc] (33896): 5778 in common
+  [stdlib vs node-musl] (9330) and [stdlib vs bare-v8-glibc] (31670): 3552 in common
+  [stdlib vs node-musl] (9330) and [node-glibc vs bare-v8-glibc] (33896): 5778 in common
+  [stdlib vs node-musl] (9330) and [node-musl vs bare-v8-glibc] (33896): 5778 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-glibc vs bare-v8-glibc] (33896): 28118 in common
+  [stdlib vs bare-v8-glibc] (31670) and [node-musl vs bare-v8-glibc] (33896): 28118 in common
+  [node-glibc vs bare-v8-glibc] (33896) and [node-musl vs bare-v8-glibc] (33896): 33896 in common, identical sets
+
+$ node probes/fingerprint-math.js <each dump> <label>
+{"label":"node-glibc","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"f2b3dc038303bcd8049fc336744aeb77b9d11cb2a8d44fa42d3d5a44edb75113","beSha256":"4580d64db9a0d48cfceb4707e3ae06977bbf0bd08314f81da339eb81860caf01","vsStdlib":9330,"diffSetSha256":"2916f1fc27b3ffff0b899142c67579f048f85e7b6f12f21646d0b2516cfdc26b","firstDiff":69},"cos":{"sha256":"382856a943d1d2cecfa2fa79e68c2742e1d7dcb10055578b6f9b9f2e370b673b","beSha256":"3e860b31772e7a0c57d8a91cb8310bb789b12fabb63771eb296977ba21a14d9e","vsStdlib":9097,"diffSetSha256":"f58f952f8525f74b02ff01313492389f0fa33b90b122304c05de8fa84bb595e0","firstDiff":45},"exp":{"sha256":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f","beSha256":"9989dc5af0f71a0969607c5283f3e425f3de87102ea48d27c2bd60bcbd9b808e","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"node-musl","header":"# node v24.19.0 v8 13.6.233.17-node.51","functions":{"sin":{"sha256":"f2b3dc038303bcd8049fc336744aeb77b9d11cb2a8d44fa42d3d5a44edb75113","beSha256":"4580d64db9a0d48cfceb4707e3ae06977bbf0bd08314f81da339eb81860caf01","vsStdlib":9330,"diffSetSha256":"2916f1fc27b3ffff0b899142c67579f048f85e7b6f12f21646d0b2516cfdc26b","firstDiff":69},"cos":{"sha256":"382856a943d1d2cecfa2fa79e68c2742e1d7dcb10055578b6f9b9f2e370b673b","beSha256":"3e860b31772e7a0c57d8a91cb8310bb789b12fabb63771eb296977ba21a14d9e","vsStdlib":9097,"diffSetSha256":"f58f952f8525f74b02ff01313492389f0fa33b90b122304c05de8fa84bb595e0","firstDiff":45},"exp":{"sha256":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f","beSha256":"9989dc5af0f71a0969607c5283f3e425f3de87102ea48d27c2bd60bcbd9b808e","vsStdlib":0,"diffSetSha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","firstDiff":null}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}
+{"label":"bare-v8-glibc","header":"# bare 1.38.0 v8 15.7.112.12","functions":{"sin":{"sha256":"612bd93bfcc1537eacbdeb971ca9c819fa2350922fef5d61a9de21671502d20f","beSha256":"38d1e2cfe3bb205938942b348d3817d77bc181f38acacb896e17f5ab8c0d2afc","vsStdlib":31670,"diffSetSha256":"6020944a47f5d2a595bad27f7eeaee09f3299a1e86d2c52e2ab0a47650187011","firstDiff":4},"cos":{"sha256":"7411013589043b4c4fd59db0f435c80ad2f1a7be90ae13d21aa97454001aa1af","beSha256":"a947df484844c49b7eb7391ea14da1ca84f8648eeea7b84b6193e81281ca7472","vsStdlib":31123,"diffSetSha256":"42e1b5d3e879c0eed61a8c8d86e78d0323fc4f5d146837a3a7128c497a02170d","firstDiff":18},"exp":{"sha256":"bbcee1549621e37b482c6bf9e89aa4b925105d7ec1c2be8918232e3606fae945","beSha256":"95e5405d041ab868a28cba336714aa21153edc5c8d88c4743f9b8ef2a8276f7c","vsStdlib":98220,"diffSetSha256":"e49403db70ee2bd6d9df4ed801a1254707ee8059ef9486ebaedbedae93a336b8","firstDiff":0}},"stdlib":{"sin":"0414bbb8cafecb819d4062e63973653c0a2d6bfafdd20ccafb17aad1c699db80","cos":"5aa1b01133146504156d7e3a1639b91651abc577653b478414d229aa9065149b","exp":"68bd1ddbf348c59544d0119fadb26c58de5a06c9d651f65f52c8212f7bc0fb8f"}}

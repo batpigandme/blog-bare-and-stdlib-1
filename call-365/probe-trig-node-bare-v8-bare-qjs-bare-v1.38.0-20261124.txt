@@ -1,0 +1,165 @@
+BARE_QJS="/home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare" scripts/probe-trig.sh
+
+$ node bare/probe.js
+runtime: node v24.19.0 v8 13.6.233.17-node.51
+exp(-0.01): Math=3fefae7cfd2b9cfe stdlib=3fefae7cfd2b9cfe
+sin: 9330 of 1000000 differ from stdlib; sha256(Math.sin results)=4580d64db9a0d48cfceb4707e3ae06977bbf0bd08314f81da339eb81860caf01
+cos: 9097 of 1000000 differ from stdlib; sha256(Math.cos results)=3e860b31772e7a0c57d8a91cb8310bb789b12fabb63771eb296977ba21a14d9e
+  sin x=3ff4e7c3640fa553 (1.3065828236234054) Math=3feee3b909529f36 stdlib=3feee3b909529f35
+  sin x=3ff228cfd3016a54 (1.134963821640345) Math=3fed0233ed86ed58 stdlib=3fed0233ed86ed57
+  sin x=40015fd438ba8686 (2.1717914993212757) Math=3fea648af432c284 stdlib=3fea648af432c283
+  sin x=3febd918b5ef6c36 (0.8702510407850983) Math=3fe876b564050d4c stdlib=3fe876b564050d4d
+  sin x=3ff1d9256cf109d2 (1.115514207413629) Math=3fecbd89d4846504 stdlib=3fecbd89d4846503
+  cos x=3fd5f554a5b20f1b (0.34309879475789423) Math=3fee228b2123e408 stdlib=3fee228b2123e407
+  cos x=3fc9ea88f7b303ba (0.20246994108859245) Math=3fef58a93d5fa654 stdlib=3fef58a93d5fa653
+  cos x=4007b3dfe850fd2b (2.962829413386904) Math=bfef7d7488be9ab6 stdlib=bfef7d7488be9ab7
+  cos x=3fe6b15b497e5ed3 (0.7091499743864581) Math=3fe8490987d4817a stdlib=3fe8490987d4817b
+  cos x=401776084f0b8f95 (5.86526607044279) Math=3fed3ef57c4fdc76 stdlib=3fed3ef57c4fdc77
+[exit 0]
+
+$ node bare/node_modules/bare/bin/bare bare/probe.js
+runtime: bare 1.38.0 v8 15.7.112.12
+exp(-0.01): Math=3fefae7cfd2b9cfe stdlib=3fefae7cfd2b9cfe
+sin: 31670 of 1000000 differ from stdlib; sha256(Math.sin results)=38d1e2cfe3bb205938942b348d3817d77bc181f38acacb896e17f5ab8c0d2afc
+cos: 31123 of 1000000 differ from stdlib; sha256(Math.cos results)=a947df484844c49b7eb7391ea14da1ca84f8648eeea7b84b6193e81281ca7472
+  sin x=400d2dad4e86d03e (3.647303212632351) Math=bfdf00e340b2c675 stdlib=bfdf00e340b2c676
+  sin x=3fe824e6a6d05e68 (0.7545045145115639) Math=3fe5eaed9296172f stdlib=3fe5eaed92961730
+  sin x=4010058e3daa58bc (4.00542541839803) Math=bfe854af94b7baba stdlib=bfe854af94b7babb
+  sin x=4016e4640445744c (5.723037783373979) Math=bfe100804f125352 stdlib=bfe100804f125353
+  sin x=4014d42aa35d64d3 (5.207193901610668) Math=bfec297671dcf87e stdlib=bfec297671dcf87d
+  cos x=4016e3a713ffbef2 (5.7223170399517915) Math=3feb18eed9a4b897 stdlib=3feb18eed9a4b898
+  cos x=4015dca2c27d0afa (5.465464629060756) Math=3fe5e264c9df7fb3 stdlib=3fe5e264c9df7fb2
+  cos x=4004cf21788068cb (2.6011380590617583) Math=bfeb706f231e5ae2 stdlib=bfeb706f231e5ae1
+  cos x=3ff1042db399c7e2 (1.0635201469090068) Math=3fdf17518023af0b stdlib=3fdf17518023af0c
+  cos x=40051dcc572d1552 (2.639549904883702) Math=bfec0d1e59635626 stdlib=bfec0d1e59635627
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare bare/probe.js
+runtime: bare 1.38.0 quickjs 2026-06-04
+exp(-0.01): Math=3fefae7cfd2b9cfe stdlib=3fefae7cfd2b9cfe
+sin: 31360 of 1000000 differ from stdlib; sha256(Math.sin results)=0f638ff3946ed28b9ddd585480cc43f72504eafdf0c223f423cafa4fd65d029a
+cos: 30846 of 1000000 differ from stdlib; sha256(Math.cos results)=63d9ec6b37ea885c7852b7d74bce39fb1167d008fb6c82454f0868b05b655e5a
+  sin x=400d2dad4e86d03e (3.647303212632351) Math=bfdf00e340b2c675 stdlib=bfdf00e340b2c676
+  sin x=3fe824e6a6d05e68 (0.7545045145115639) Math=3fe5eaed9296172f stdlib=3fe5eaed92961730
+  sin x=4010058e3daa58bc (4.00542541839803) Math=bfe854af94b7baba stdlib=bfe854af94b7babb
+  sin x=4016e4640445744c (5.723037783373979) Math=bfe100804f125352 stdlib=bfe100804f125353
+  sin x=4014d42aa35d64d3 (5.207193901610668) Math=bfec297671dcf87e stdlib=bfec297671dcf87d
+  cos x=4016e3a713ffbef2 (5.7223170399517915) Math=3feb18eed9a4b897 stdlib=3feb18eed9a4b898
+  cos x=4015dca2c27d0afa (5.465464629060756) Math=3fe5e264c9df7fb3 stdlib=3fe5e264c9df7fb2
+  cos x=4004cf21788068cb (2.6011380590617583) Math=bfeb706f231e5ae2 stdlib=bfeb706f231e5ae1
+  cos x=3ff1042db399c7e2 (1.0635201469090068) Math=3fdf17518023af0b stdlib=3fdf17518023af0c
+  cos x=40051dcc572d1552 (2.639549904883702) Math=bfec0d1e59635626 stdlib=bfec0d1e59635627
+[exit 0]
+
+$ node probes/dump-trig.js /tmp/bare-p2p-trig node
+wrote 1000000 angles and node results to /tmp/bare-p2p-trig
+[exit 0]
+
+$ node bare/node_modules/bare/bin/bare probes/dump-trig.js /tmp/bare-p2p-trig bare-v8
+wrote 1000000 angles and bare-v8 results to /tmp/bare-p2p-trig
+[exit 0]
+
+$ /home/user/stdlib-notes/js-notes/bare-p2p-reproducibility/.build/bare/build-qjs/bin/bare probes/dump-trig.js /tmp/bare-p2p-trig bare-qjs
+wrote 1000000 angles and bare-qjs results to /tmp/bare-p2p-trig
+[exit 0]
+
+$ node probes/first-difference.js /tmp/bare-p2p-trig node bare-v8 bare-qjs
+node vs bare-v8, sin: first difference at call 4 (tick 0, particle 4)
+node vs bare-v8, cos: first difference at call 18 (tick 0, particle 18)
+node vs bare-qjs, sin: first difference at call 4 (tick 0, particle 4)
+node vs bare-qjs, cos: first difference at call 18 (tick 0, particle 18)
+bare-v8 vs bare-qjs, sin: first difference at call 365 (tick 3, particle 65)
+bare-v8 vs bare-qjs, cos: first difference at call 579 (tick 5, particle 79)
+[exit 0]
+
+$ /root/.jsvu/bin/v8-13.6.233 probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 13.6.233: 1000000 angles
+  vs node: sin differs on 33556, cos differs on 32913
+  vs bare-v8: sin differs on 1420, cos differs on 1535
+  vs bare-qjs: sin differs on 672, cos differs on 690
+[exit 0]
+
+$ /root/.jsvu/bin/v8-13.6.233 --jitless probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 13.6.233: 1000000 angles
+  vs node: sin differs on 33556, cos differs on 32913
+  vs bare-v8: sin differs on 1420, cos differs on 1535
+  vs bare-qjs: sin differs on 672, cos differs on 690
+[exit 0]
+
+$ /root/.jsvu/bin/v8-13.6.233 --no-use-libm-trig-functions probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 13.6.233: 1000000 angles
+  vs node: sin differs on 0, cos differs on 0
+  vs bare-v8: sin differs on 33896, cos differs on 33276
+  vs bare-qjs: sin differs on 33492, cos differs on 32895
+[exit 0]
+
+$ /root/.jsvu/bin/v8-13.6.233 --jitless --no-use-libm-trig-functions probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 13.6.233: 1000000 angles
+  vs node: sin differs on 0, cos differs on 0
+  vs bare-v8: sin differs on 33896, cos differs on 33276
+  vs bare-qjs: sin differs on 33492, cos differs on 32895
+[exit 0]
+
+$ /root/.jsvu/bin/v8-14.8.178 probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 14.8.178: 1000000 angles
+  vs node: sin differs on 33556, cos differs on 32913
+  vs bare-v8: sin differs on 1420, cos differs on 1535
+  vs bare-qjs: sin differs on 672, cos differs on 690
+[exit 0]
+
+$ /root/.jsvu/bin/v8-14.8.178 --jitless probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 14.8.178: 1000000 angles
+  vs node: sin differs on 33556, cos differs on 32913
+  vs bare-v8: sin differs on 1420, cos differs on 1535
+  vs bare-qjs: sin differs on 672, cos differs on 690
+[exit 0]
+
+$ /root/.jsvu/bin/v8-14.8.178 --no-use-libm-trig-functions probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 14.8.178: 1000000 angles
+  vs node: sin differs on 0, cos differs on 0
+  vs bare-v8: sin differs on 33896, cos differs on 33276
+  vs bare-qjs: sin differs on 33492, cos differs on 32895
+[exit 0]
+
+$ /root/.jsvu/bin/v8-14.8.178 --jitless --no-use-libm-trig-functions probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 14.8.178: 1000000 angles
+  vs node: sin differs on 0, cos differs on 0
+  vs bare-v8: sin differs on 33896, cos differs on 33276
+  vs bare-qjs: sin differs on 33492, cos differs on 32895
+[exit 0]
+
+$ /root/.jsvu/bin/v8-15.7.112 probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 15.7.112: 1000000 angles
+  vs node: sin differs on 33896, cos differs on 33276
+  vs bare-v8: sin differs on 0, cos differs on 0
+  vs bare-qjs: sin differs on 1360, cos differs on 1447
+[exit 0]
+
+$ /root/.jsvu/bin/v8-15.7.112 --jitless probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+d8 15.7.112: 1000000 angles
+  vs node: sin differs on 33896, cos differs on 33276
+  vs bare-v8: sin differs on 0, cos differs on 0
+  vs bare-qjs: sin differs on 1360, cos differs on 1447
+[exit 0]
+
+$ /root/.jsvu/bin/v8-15.7.112 --no-use-libm-trig-functions probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+Warning: unknown flag --no-use-libm-trig-functions.
+Try --help for options
+d8 15.7.112: 1000000 angles
+  vs node: sin differs on 33896, cos differs on 33276
+  vs bare-v8: sin differs on 0, cos differs on 0
+  vs bare-qjs: sin differs on 1360, cos differs on 1447
+[exit 0]
+
+$ /root/.jsvu/bin/v8-15.7.112 --jitless --no-use-libm-trig-functions probes/d8-compare.js -- /tmp/bare-p2p-trig node bare-v8 bare-qjs
+Warning: unknown flag --no-use-libm-trig-functions.
+Try --help for options
+d8 15.7.112: 1000000 angles
+  vs node: sin differs on 33896, cos differs on 33276
+  vs bare-v8: sin differs on 0, cos differs on 0
+  vs bare-qjs: sin differs on 1360, cos differs on 1447
+[exit 0]
+
+real	0m29.537s
+user	0m24.437s
+sys	0m5.097s

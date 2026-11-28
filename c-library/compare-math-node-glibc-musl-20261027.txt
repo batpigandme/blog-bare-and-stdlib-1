@@ -1,0 +1,16 @@
+# node-glibc: Node v24.19.0 (V8 13.6.233.17-node.51) on Ubuntu 24.04.5 x86_64, glibc 2.39
+# node-musl:  the same Node release from node:24.19.0-alpine@sha256:d32cdf61…, Alpine 3.24.1 x86_64, musl 1.2.6
+$ cmp node.txt node-musl-alpine.txt
+identical: all 1,000,000 sin, cos and exp results
+
+$ node probes/compare-math.js node-glibc=node.txt node-musl=node-musl-alpine.txt
+node-glibc: # node v24.19.0 v8 13.6.233.17-node.51
+node-musl: # node v24.19.0 v8 13.6.233.17-node.51
+
+pair: differing results out of 1000000 (sin, cos, exp); first differing sin/cos call
+  stdlib vs node-glibc: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  stdlib vs node-musl: 9330, 9097, 0; first call 45 (tick 0, particle 45)
+  node-glibc vs node-musl: 0, 0, 0; first none
+
+sets of inputs on which sin differs, compared between pairs:
+  [stdlib vs node-glibc] (9330) and [stdlib vs node-musl] (9330): 9330 in common, identical sets

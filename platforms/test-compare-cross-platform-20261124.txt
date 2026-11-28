@@ -1,0 +1,6 @@
+scripts/test-compare-cross-platform.sh
+ok    same configuration, same results
+ok    same configuration, one hash altered
+ok    different Node, different results: an arm
+ok    different Node, different results: not a disagreement
+ok    older transcript without a binary hash

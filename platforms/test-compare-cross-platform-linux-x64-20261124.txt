@@ -1,0 +1,15 @@
+scripts/test-compare-cross-platform.sh
+ok    same configuration, same results
+ok    same configuration, one hash altered
+ok    different Node, different results: an arm
+ok    different Node, different results: not a disagreement
+ok    older transcript without a binary hash
+ok    1.36.0 Bare against the 1.38.0 reference: matches the -1.36.0 entry
+ok    1.36.0 Bare against the 1.38.0 reference: exp has no hash in the 1.38.0 entries
+ok    1.38.0 Bare matches the 1.38.0 entry by beSha256
+ok    1.38.0 Bare with beSha256 altered matches nothing
+ok    1.38.0 Bare matches the completed reference on exp
+ok    1.38.0 Bare with exp's hashes altered matches nothing on exp
+ok    1.36.0 Bare against the completed reference: every entry has an exp hash
+ok    derive-reference.js rebuilds both 1.38.0 references byte for byte
+ok    derive-reference.js refuses a native transcript that disagrees with the reference

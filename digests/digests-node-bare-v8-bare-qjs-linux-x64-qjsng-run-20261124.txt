@@ -1,0 +1,51 @@
+# scripts/run-digests.sh, 2026-11-25T02:16:56Z, Linux 6.18.44-fc-v880 x86_64, node v24.19.0; BARE_QJS=<.build>/bare/build-qjs/bin/bare (libqjs, sha256 b0ee6b336fb308cc…), rebuilt this session by scripts/build-bare-qjs.sh
+expected stdlib digest: cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+
+--- stdlib
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/run.js stdlib
+stdlib node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ node bare/node_modules/bare/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ <bare-p2p-reproducibility>/.build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+$ <bare-p2p-reproducibility>/.build/bare/build-qjs/bin/bare bare/run.js stdlib
+stdlib bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=cb8e6954ab0c7f62cf6f1a8e4abf56ec6d1d9f0c59cd1e8a906d30df68e88500
+  -> matches EXPECTED_HASH.txt
+
+--- control
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/run.js control
+control node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=b8aa2ca3253b6206eb2d205f61021251cbfef039330a1c0127536e9d7338ed7d
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=fb6727b4432d8a98bef810d8f45866eb0b28c0c9ef9a6d4d557d41431d74c552
+$ node bare/node_modules/bare/bin/bare bare/run.js control
+control bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=fb6727b4432d8a98bef810d8f45866eb0b28c0c9ef9a6d4d557d41431d74c552
+$ <bare-p2p-reproducibility>/.build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+$ <bare-p2p-reproducibility>/.build/bare/build-qjs/bin/bare bare/run.js control
+control bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=78a0dcc0deb912e092a5cf659df221d6954aa59efeef0926a3bf9fd2da020368
+
+--- native
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=7abe9bbe722c5a89de35786344286c55a0a157602082bef235b9df0d57e93994
+$ node bare/run.js native
+native node v24.19.0 v8 13.6.233.17-node.51 seed=1234 ticks=10000 hasher=webcrypto sha256=284b8ed536fc1ceabf7269feb1ffe895884c707d0524707326a43b9b5f25cec7
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=c827425821481eaddf8bdd1d9602c1bc32fea230c858cd114ebcfca0142b348e
+$ node bare/node_modules/bare/bin/bare bare/run.js native
+native bare 1.38.0 v8 15.7.112.12 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=7555a7e5c0720f3ebd5a364736c5619372adde5e2579a729ae1924e847a4da20
+$ <bare-p2p-reproducibility>/.build/bare/build-qjs/bin/bare bare/run.js native
+native bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=bcb4358158a18d4b24de8f5059e52dfc47c0e427353e28a41717b436cc23c452
+$ <bare-p2p-reproducibility>/.build/bare/build-qjs/bin/bare bare/run.js native
+native bare 1.38.0 quickjs 2026-06-04 linux-x64 seed=1234 ticks=10000 hasher=bare-crypto sha256=758c71e0cdd6f2149d3113edb777b550893cbb4daffc7df9a9e42335465077f2
+[exit 0]

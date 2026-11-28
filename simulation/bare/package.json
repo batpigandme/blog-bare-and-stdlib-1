@@ -1,0 +1,12 @@
+{
+  "name": "bare-p2p-reproducibility-runner",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runs the pinned lockstep simulation under Bare.",
+  "dependencies": {
+    "bare": "1.38.0",
+    "bare-crypto": "1.15.4",
+    "bare-runtime": "1.38.0"
+  },
+  "license": "Apache-2.0"
+}
